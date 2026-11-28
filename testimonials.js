@@ -1,133 +1,306 @@
 const CLOUD_NAME = "dvnyyq3ru";
 const UPLOAD_PRESET = "xdapq0dq";
+
 const API_URL = "https://script.google.com/macros/s/AKfycbxlPtJuzw6bjTpN8iyh1r1t8dB5gWVJ7uwj7ppCb_i5Y3Z6mRRXhITZdVqdOOaRHVJG/exec";
 
 document.addEventListener("DOMContentLoaded", () => {
-  const form = document.getElementById("testimonial-form");
-  const container = document.getElementById("testimonial-cards");
 
-  if (form) {
-    const submitBtn = form.querySelector("button");
+    const form = document.getElementById("testimonial-form");
+    const container = document.getElementById("testimonial-cards");
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
+    if (form) {
 
-      const name = document.getElementById("member-name").value.trim();
-      const message = document.getElementById("testimonial-message").value.trim();
-      const imageFile = document.getElementById("testimonial-image").files[0];
+        const submitBtn = form.querySelector("button");
 
-      if (!name || !message) {
-        alert("Please fill all required fields");
-        return;
-      }
+        form.addEventListener("submit", async (e) => {
 
-      submitBtn.disabled = true;
-      submitBtn.innerText = "Submitting...";
+            e.preventDefault();
 
-      let imageURL = "";
+            const name = document.getElementById("member-name").value.trim();
+            const message = document.getElementById("testimonial-message").value.trim();
 
-      try {
-        if (imageFile) {
-          const fd = new FormData();
-          fd.append("file", imageFile);
-          fd.append("upload_preset", UPLOAD_PRESET);
+            const imageFile = document.getElementById("testimonial-image").files[0];
 
-          const res = await fetch(
-            `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
-            { method: "POST", body: fd }
-          );
+            if (!name || !message) {
+                alert("Please fill all required fields.");
+                return;
+            }
 
-          const img = await res.json();
-          imageURL = img.secure_url;
-        }
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Submitting...";
 
-        await fetch(API_URL, {
-          method: "POST",
-          body: JSON.stringify({ name, message, imageURL })
+            let imageURL = "";
+
+            try {
+
+                // Upload profile image
+                if (imageFile) {
+
+                    const fd = new FormData();
+
+                    fd.append("file", imageFile);
+                    fd.append("upload_preset", UPLOAD_PRESET);
+
+                    const res = await fetch(
+                        `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
+                        {
+                            method: "POST",
+                            body: fd
+                        }
+                    );
+
+                    const img = await res.json();
+
+                    if (!res.ok || !img.secure_url) {
+                        throw new Error("Image upload failed.");
+                    }
+
+                    imageURL = img.secure_url;
+                }
+
+                // Submit testimony
+                const res = await fetch(API_URL, {
+                    method: "POST",
+                    body: JSON.stringify({
+                        name,
+                        message,
+                        imageURL
+                    })
+                });
+
+                if (!res.ok) {
+                    throw new Error("Submission failed.");
+                }
+
+                form.reset();
+
+                alert("🙏 Your testimony has been submitted successfully!");
+
+                loadTestimonials(container);
+
+            } catch (err) {
+
+                console.error(err);
+
+                alert("❌ Failed to submit testimony. Please try again.");
+
+            } finally {
+
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Submit Testimony";
+
+            }
+
         });
 
-        form.reset();
-        alert("✅ Your testimony has been submitted!");
-        loadTestimonials(container);
+    }
 
-      } catch (err) {
-        console.error(err);
-        alert("❌ Failed to submit testimony");
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerText = "Submit Testimony";
-      }
-    });
-  }
+    loadTestimonials(container);
 
-  loadTestimonials(container);
 });
 
-// ================================
-// LOAD TESTIMONIALS WITH FADE-IN
-// ================================
+
+// ======================================
+// LOAD TESTIMONIALS
+// ======================================
+
 async function loadTestimonials(container) {
-  if (!container) return;
 
-  try {
-    const res = await fetch(API_URL);
-    const data = await res.json();
+    if (!container) return;
 
-    container.innerHTML = "";
+    try {
 
-    data.reverse().forEach((t, i) => {
-      if (!t.message) return;
+        const res = await fetch(API_URL);
 
-      const card = document.createElement("div");
-      card.className = "testimonial-card fade-in"; // add fade-in class
+        if (!res.ok) throw new Error("Unable to load testimonies.");
 
-      card.innerHTML = `
-        <div class="testimonial-header">
-          <img class="dp" src="${t.imageURL || 'default-user.png'}" alt="${t.name || 'Member'}">
-          <div>
-            <strong>${t.name || "Anonymous"}</strong>
-            <div class="date">${t.date || ""}</div>
-          </div>
-        </div>
-        <p class="testimonial-message">"${t.message}"</p>
-        <div class="reactions">
-          <button class="like-btn">👍 ${t.likes || 0}</button>
-          <button class="love-btn">❤️ ${t.love || 0}</button>
-          <button class="amen-btn">🙏 ${t.amen || 0}</button>
-        </div>
-      `;
+        const data = await res.json();
 
-      const likeBtn = card.querySelector(".like-btn");
-      const loveBtn = card.querySelector(".love-btn");
-      const amenBtn = card.querySelector(".amen-btn");
+        container.innerHTML = "";
 
-      likeBtn.addEventListener("click", () => sendReaction(t.id, 'likes', likeBtn));
-      loveBtn.addEventListener("click", () => sendReaction(t.id, 'love', loveBtn));
-      amenBtn.addEventListener("click", () => sendReaction(t.id, 'amen', amenBtn));
+        data.slice().reverse().forEach((t, index) => {
 
-      container.appendChild(card);
-    });
+            if (!t.message) return;
 
-  } catch (err) {
-    console.error("Failed to load testimonies", err);
-  }
+            const card = document.createElement("div");
+
+            card.className = "testimonial-card fade-in";
+
+            // Header
+            const header = document.createElement("div");
+            header.className = "testimonial-header";
+
+            const img = document.createElement("img");
+
+            img.className = "dp";
+            img.src = t.imageURL || "default-user.png";
+            img.alt = "Member profile";
+
+            img.onerror = () => {
+                img.src = "default-user.png";
+            };
+
+            const details = document.createElement("div");
+
+            const name = document.createElement("strong");
+            name.textContent = t.name || "Anonymous";
+
+            const date = document.createElement("div");
+            date.className = "date";
+            date.textContent = t.date || "";
+
+            details.append(name, date);
+
+            header.append(img, details);
+
+            // Stars
+            const stars = document.createElement("div");
+            stars.className = "testimonial-stars";
+            stars.textContent = "★★★★★";
+            stars.setAttribute("aria-label", "Testimony");
+
+            // Quotation
+            const quote = document.createElement("div");
+            quote.className = "quote-mark";
+            quote.textContent = "“";
+
+            // Message
+            const message = document.createElement("p");
+            message.className = "testimonial-message";
+            message.textContent = t.message;
+
+            // Reactions
+            const reactions = document.createElement("div");
+            reactions.className = "reactions";
+
+            const likeBtn = createReactionButton(
+                "like-btn",
+                "👍",
+                "Like",
+                t.likes || 0
+            );
+
+            const loveBtn = createReactionButton(
+                "love-btn",
+                "❤️",
+                "Love",
+                t.love || 0
+            );
+
+            const amenBtn = createReactionButton(
+                "amen-btn",
+                "🙏",
+                "Amen",
+                t.amen || 0
+            );
+
+            reactions.append(likeBtn, loveBtn, amenBtn);
+
+            card.append(
+                header,
+                stars,
+                quote,
+                message,
+                reactions
+            );
+
+            likeBtn.addEventListener("click", () =>
+                sendReaction(t.id, "likes", likeBtn)
+            );
+
+            loveBtn.addEventListener("click", () =>
+                sendReaction(t.id, "love", loveBtn)
+            );
+
+            amenBtn.addEventListener("click", () =>
+                sendReaction(t.id, "amen", amenBtn)
+            );
+
+            container.appendChild(card);
+
+        });
+
+    } catch (err) {
+
+        console.error("Failed to load testimonies:", err);
+
+        container.innerHTML =
+            "<p>Unable to load testimonies. Please try again later.</p>";
+
+    }
+
 }
 
-// ================================
-// REACTIONS (Saved to Google Script)
-// ================================
-async function sendReaction(testimonialId, type, button) {
-  let currentCount = parseInt(button.innerText.split(" ")[1]) || 0;
-  button.innerText = `${button.innerText.split(" ")[0]} ${currentCount + 1}`;
 
-  try {
-    // Send testimonial ID and reaction type to Google Script
-    await fetch(`${API_URL}?id=${testimonialId}&react=${type}`, {
-      method: "POST"
-    });
-  } catch (err) {
-    console.error("Failed to send reaction", err);
-    // Revert count if failed
-    button.innerText = `${button.innerText.split(" ")[0]} ${currentCount}`;
-  }
-      }
+// ======================================
+// CREATE REACTION BUTTON
+// ======================================
+
+function createReactionButton(className, icon, label, count) {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = className;
+
+    button.innerHTML = `
+        <span>${icon}</span>
+        <span>${label}</span>
+        <span class="reaction-count">${count}</span>
+    `;
+
+    return button;
+
+}
+
+
+// ======================================
+// SEND REACTIONS
+// ======================================
+
+async function sendReaction(testimonialId, type, button) {
+
+    if (!testimonialId) return;
+
+    const storageKey = `kfgc_reaction_${testimonialId}_${type}`;
+
+    if (localStorage.getItem(storageKey)) {
+
+        alert("You have already reacted to this testimony.");
+
+        return;
+
+    }
+
+    const countElement = button.querySelector(".reaction-count");
+
+    const currentCount = parseInt(countElement.textContent) || 0;
+
+    button.disabled = true;
+
+    try {
+
+        await fetch(
+            `${API_URL}?id=${encodeURIComponent(testimonialId)}&react=${encodeURIComponent(type)}`,
+            { method: "POST" }
+        );
+
+        localStorage.setItem(storageKey, "true");
+
+        countElement.textContent = currentCount + 1;
+
+        button.classList.add("reacted");
+
+    } catch (err) {
+
+        console.error("Reaction failed:", err);
+
+        alert("Unable to send reaction. Please try again.");
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+
+        }
