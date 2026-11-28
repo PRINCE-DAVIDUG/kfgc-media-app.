@@ -90,7 +90,7 @@ bookSelect.appendChild(option);
 
 /* LOAD CHAPTERS */
 
-function loadChapters(){
+function loadChapters(selectedChapter){
 
 const book = bookSelect.value;
 const index = books.indexOf(book);
@@ -106,6 +106,10 @@ option.textContent = "Chapter " + i;
 
 chapterSelect.appendChild(option);
 
+}
+
+if(selectedChapter){
+chapterSelect.value = selectedChapter;
 }
 
 loadBible();
@@ -391,34 +395,33 @@ alert("Bible verse saved successfully!");
 
 function showBookmarks(){
 
-let panel = document.getElementById("bookmarkPanel");
+const panel = document.getElementById("bookmarkPanel");
 
-panel.style.display =
-panel.style.display==="none" ? "block" : "none";
+if(!panel) return;
+
+panel.hidden = !panel.hidden;
 
 displayBookmarks();
 
 }
 
-
 /* DISPLAY SAVED VERSES */
 
-function displayBookmarks(){
+function displayBookmarks(areaId = "savedVerses"){
 
 let saved = JSON.parse(
 localStorage.getItem("kfgcBookmarks") || "[]"
 );
 
-let area = document.getElementById("savedVerses");
+let area = document.getElementById(areaId);
+
+if(!area) return;
 
 area.innerHTML = "";
 
-if(saved.length===0){
-
+if(saved.length === 0){
 area.textContent = "No saved Bible verses yet.";
-
 return;
-
 }
 
 saved.forEach((v,index)=>{
@@ -430,13 +433,11 @@ item.style.borderBottom = "1px solid #ddd";
 
 let title = document.createElement("strong");
 
-title.textContent =
-v.book+" "+v.chapter+":"+v.verse;
+title.textContent = v.book+" "+v.chapter+":"+v.verse;
 
 let text = document.createElement("p");
 
 text.textContent = v.text;
-
 text.style.margin = "8px 0";
 
 let remove = document.createElement("button");
@@ -453,7 +454,8 @@ localStorage.setItem(
 JSON.stringify(saved)
 );
 
-displayBookmarks();
+displayBookmarks("savedVerses");
+displayBookmarks("planSavedVerses");
 
 };
 
@@ -464,7 +466,6 @@ area.appendChild(item);
 });
 
 }
-
 
 /* =========================
    BIBLE STUDY NOTES
@@ -855,5 +856,5 @@ const savedLanguage = localStorage.getItem("kfgcLanguage");
 
 if(savedLanguage){
 languageSelect.value = savedLanguage;
-  }
-  
+   }
+   
