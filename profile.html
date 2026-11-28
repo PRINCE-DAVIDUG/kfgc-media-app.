@@ -20,14 +20,7 @@
         <span class="brand-text">KFGC <strong>MEDIA APP</strong><small>Worship · Connect · Grow</small></span>
       </a>
 
-      <button
-  id="theme-toggle"
-  class="logout-button"
-  type="button"
-  aria-label="Switch theme"
-  title="Switch light/dark theme">
-  <i class="fas fa-sun"></i>
-      </button>
+  
 
       <div class="header-account">
         <a href="profile.html" class="header-profile-link" aria-label="Open profile">
@@ -191,17 +184,7 @@
   <script type="module" src="auth-guard.js"></script>
   <script type="module" src="header.js"></script>
   <script type="module" src="profile.js"></script>
-  <script>
-    const menuToggle = document.getElementById('mobileMenuToggle');
-    const nav = document.getElementById('primary-nav');
-    if (menuToggle && nav) {
-      menuToggle.addEventListener('click', () => {
-        const isOpen = nav.classList.toggle('nav-open');
-        menuToggle.setAttribute('aria-expanded', String(isOpen));
-        menuToggle.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
-      });
-    }
-  </script>
+
 </body>
               </html>
   
