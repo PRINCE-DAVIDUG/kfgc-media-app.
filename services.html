@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Church Services | KFGC Media App</title>
+
+<link rel="icon" href="favicon.ico">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet" href="styles.css">
+
+<script src="script.js" defer></script>
+
+<style>
+:root{
+  --navy:#08203a;
+  --navy2:#123b65;
+  --gold:#d9a441;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --text:#263449;
+  --muted:#788599;
+  --border:#e5eaf1;
+  --shadow:0 8px 28px rgba(8,32,58,.08);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+
+a{
+  text-decoration:none;
+}
+
+/* HEADER */
+
+.header{
+  background:var(--navy);
+  color:white;
+  padding:13px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  box-shadow:0 3px 15px rgba(0,0,0,.15);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:white;
+  font-weight:800;
+}
+
+.brand img{
+  width:43px;
+  height:43px;
+  object-fit:cover;
+  border-radius:50%;
+  border:2px solid var(--gold);
+}
+
+.brand small{
+  display:block;
+  color:#cbd8e8;
+  font-size:10px;
+  font-weight:400;
+}
+
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.header-actions a{
+  color:white;
+  font-size:13px;
+  font-weight:600;
+}
+
+.theme-button{
+  width:39px;
+  height:39px;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  background:transparent;
+  color:white;
+  cursor:pointer;
+  font-size:16px;
+}
+
+/* HERO */
+
+.hero{
+  background:
+  linear-gradient(rgba(5,20,43,.88),rgba(5,20,43,.94)),
+  url('kfgc.jpg') center/cover;
+
+  color:white;
+  text-align:center;
+  padding:85px 20px;
+}
+
+.hero-label{
+  color:var(--gold);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:3px;
+}
+
+.hero h1{
+  font-size:clamp(35px,6vw,58px);
+  margin:15px 0;
+  line-height:1.15;
+}
+
+.hero h1 span{
+  color:var(--gold);
+}
+
+.hero p{
+  max-width:650px;
+  margin:auto;
+  color:#dce6f2;
+  font-size:16px;
+}
+
+.hero-buttons{
+  margin-top:27px;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:12px 20px;
+  border-radius:9px;
+  font-weight:700;
+  font-size:13px;
+  cursor:pointer;
+}
+
+.btn-gold{
+  background:var(--gold);
+  color:var(--navy);
+}
+
+.btn-outline{
+  border:1px solid var(--gold);
+  color:white;
+}
+
+/* MAIN */
+
+.container{
+  max-width:1150px;
+  width:92%;
+  margin:auto;
+  padding:55px 0;
+}
+
+.section-heading{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.section-heading .eyebrow{
+  color:var(--gold);
+  font-weight:800;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+.section-heading h2{
+  color:var(--navy);
+  font-size:clamp(25px,4vw,34px);
+  margin:6px 0;
+}
+
+.section-heading p{
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* SERVICE CARDS */
+
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.service-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:17px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  transition:.3s;
+}
+
+.service-card:hover{
+  transform:translateY(-6px);
+}
+
+.service-top{
+  background:linear-gradient(120deg,var(--navy),var(--navy2));
+  color:white;
+  padding:25px;
+  text-align:center;
+}
+
+.service-icon{
+  width:62px;
+  height:62px;
+  display:grid;
+  place-items:center;
+  margin:auto auto 12px;
+  border-radius:50%;
+  background:rgba(217,164,65,.15);
+  color:var(--gold);
+  font-size:26px;
+}
+
+.service-top h3{
+  font-size:20px;
+}
+
+.service-body{
+  padding:22px;
+}
+
+.service-body p{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:13px;
+}
+
+.service-info{
+  border-top:1px solid var(--border);
+  padding-top:13px;
+  margin-top:13px;
+}
+
+.service-info div{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  margin:9px 0;
+  font-size:13px;
+}
+
+.service-info i{
+  color:var(--gold);
+  width:18px;
+}
+
+.service-time{
+  font-weight:800;
+  color:var(--navy);
+}
+
+.service-link{
+  display:block;
+  text-align:center;
+  background:var(--navy);
+  color:white;
+  padding:11px;
+  border-radius:8px;
+  margin-top:17px;
+  font-size:13px;
+  font-weight:700;
+}
+
+/* WEEKLY PROGRAMS */
+
+.program-section{
+  background:var(--navy);
+  padding:55px 4%;
+  margin-top:20px;
+}
+
+.program-section .section-heading h2{
+  color:white;
+}
+
+.program-section .section-heading p{
+  color:#cbd8e8;
+}
+
+.program-grid{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+
+.program-card{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:13px;
+  padding:22px 15px;
+  text-align:center;
+  color:white;
+}
+
+.program-card i{
+  font-size:28px;
+  color:var(--gold);
+  margin-bottom:12px;
+}
+
+.program-card h3{
+  font-size:16px;
+  margin-bottom:6px;
+}
+
+.program-card p{
+  color:#cbd8e8;
+  font-size:12px;
+}
+
+/* ONLINE SERVICES */
+
+.online-section{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+  align-items:center;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:28px;
+  box-shadow:var(--shadow);
+}
+
+.online-image{
+  min-height:260px;
+  border-radius:13px;
+  background:
+  linear-gradient(rgba(8,32,58,.35),rgba(8,32,58,.35)),
+  url('kfgc.jpg') center/cover;
+  display:grid;
+  place-items:center;
+}
+
+.online-image i{
+  color:white;
+  font-size:65px;
+}
+
+.online-content h2{
+  color:var(--navy);
+  font-size:27px;
+  margin-bottom:12px;
+}
+
+.online-content p{
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:20px;
+}
+
+/* VERSE */
+
+.verse-section{
+  text-align:center;
+  padding:50px 20px;
+  background:#fff7e7;
+  border-radius:18px;
+  margin-top:45px;
+}
+
+.verse-section i{
+  color:var(--gold);
+  font-size:30px;
+}
+
+.verse-section h2{
+  color:var(--navy);
+  font-size:22px;
+  margin:12px 0;
+}
+
+.verse-section p{
+  color:#65748a;
+  font-size:14px;
+}
+
+.verse-section strong{
+  display:block;
+  margin-top:12px;
+  color:var(--navy);
+}
+
+/* CONTACT */
+
+.contact-section{
+  background:linear-gradient(120deg,var(--navy),var(--navy2));
+  color:white;
+  border-radius:18px;
+  padding:35px 25px;
+  text-align:center;
+  margin-top:45px;
+}
+
+.contact-section h2{
+  font-size:27px;
+  margin-bottom:10px;
+}
+
+.contact-section p{
+  color:#dce6f2;
+  font-size:14px;
+  margin-bottom:20px;
+}
+
+/* FOOTER */
+
+.footer{
+  background:#06172a;
+  color:white;
+  text-align:center;
+  padding:30px 15px;
+  border-top:3px solid var(--gold);
+}
+
+.footer p{
+  font-size:13px;
+  color:#dce6f2;
+}
+
+.footer strong{
+  color:var(--gold);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+
+  .services-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .program-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+
+@media(max-width:560px){
+
+  .header{
+    padding:12px 4%;
+  }
+
+  .header-actions a{
+    display:none;
+  }
+
+  .hero{
+    padding:65px 17px;
+  }
+
+  .container{
+    padding:40px 0;
+  }
+
+  .services-grid{
+    grid-template-columns:1fr;
+  }
+
+  .program-grid{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .online-section{
+    grid-template-columns:1fr;
+    padding:17px;
+  }
+
+  .online-image{
+    min-height:190px;
+  }
+
+}
+
+/* =================================
+   DARK THEME
+================================= */
+
+body.dark{
+  --bg:#081522;
+  --card:#13263a;
+  --text:#e5edf7;
+  --muted:#a6b5c8;
+  --border:#294058;
+  --shadow:0 8px 28px rgba(0,0,0,.25);
+
+  background:var(--bg);
+  color:var(--text);
+}
+
+body.dark .header{
+  background:#030e1c;
+}
+
+body.dark .section-heading h2,
+body.dark .service-time,
+body.dark .online-content h2{
+  color:#f1c75e;
+}
+
+body.dark .service-card,
+body.dark .online-section{
+  background:#13263a;
+  border-color:#294058;
+}
+
+body.dark .service-body p,
+body.dark .online-content p{
+  color:#b5c3d4;
+}
+
+body.dark .service-info{
+  border-color:#344b63;
+}
+
+body.dark .service-link{
+  background:#d9a441;
+  color:#08203a;
+}
+
+body.dark .verse-section{
+  background:#1b2c3e;
+}
+
+body.dark .verse-section h2,
+body.dark .verse-section strong{
+  color:#f1c75e;
+}
+
+body.dark .verse-section p{
+  color:#c0ccda;
+}
+
+body.dark .footer{
+  background:#020b14;
+}
+
+body.dark .theme-button{
+  color:#f1c75e;
+}
+
+body,
+.service-card,
+.online-section,
+.verse-section{
+  transition:background .3s ease,color .3s ease,border-color .3s ease;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+<a href="index.html" class="brand">
+<img src="kfgc.jpg" alt="KFGC Logo">
+<div>
+KFGC MEDIA APP
+<small>Kirinda Full Gospel Church</small>
+</div>
+</a>
+
+<div class="header-actions">
+
+<a href="index.html">
+<i class="fas fa-home"></i> Home
+</a>
+
+<button class="theme-button" id="theme-toggle"
+aria-label="Switch theme">
+<i class="fas fa-sun"></i>
+</button>
+
+</div>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-label">
+WELCOME TO KIRINDA FULL GOSPEL CHURCH
+</div>
+
+<h1>Worship. Grow. <span>Serve.</span></h1>
+
+<p>
+Join us as we worship God, grow in His Word,
+experience His presence and build a community
+of faith, love and fellowship.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#services" class="btn btn-gold">
+<i class="fas fa-calendar-check"></i>
+Explore Services
+</a>
+
+<a href="#online" class="btn btn-outline">
+<i class="fas fa-play-circle"></i>
+Watch Online
+</a>
+
+</div>
+
+</section>
+
+
+<!-- MAIN SERVICES -->
+
+<main class="container" id="services">
+
+<div class="section-heading">
+
+<div class="eyebrow">JOIN US IN WORSHIP</div>
+
+<h2>Our Church Services</h2>
+
+<p>
+There is a place for everyone at Kirinda Full Gospel Church.
+Come and worship with us.
+</p>
+
+</div>
+
+
+<div class="services-grid">
+
+<!-- SUNDAY WORSHIP -->
+
+<div class="service-card">
+
+<div class="service-top">
+
+<div class="service-icon">
+<i class="fas fa-church"></i>
+</div>
+
+<h3>Sunday Worship</h3>
+
+</div>
+
+<div class="service-body">
+
+<p>
+A time of praise, worship, prayer and powerful teaching
+from the Word of God.
+</p>
+
+<div class="service-info">
+
+<div>
+<i class="fas fa-calendar"></i>
+Sunday
+</div>
+
+<div>
+<i class="fas fa-clock"></i>
+<span class="service-time">Time to be announced</span>
+</div>
+
+<div>
+<i class="fas fa-map-marker-alt"></i>
+KFGC Main Church
+</div>
+
+</div>
+
+<a href="#contact" class="service-link">
+Join This Service
+</a>
+
+</div>
+
+</div>
+
+
+<!-- MIDWEEK SERVICE -->
+
+<div class="service-card">
+
+<div class="service-top">
+
+<div class="service-icon">
+<i class="fas fa-bible"></i>
+</div>
+
+<h3>Bible Study</h3>
+
+</div>
+
+<div class="service-body">
+
+<p>
+Study the Scriptures together and grow deeper
+in the knowledge of God's Word.
+</p>
+
+<div class="service-info">
+
+<div>
+<i class="fas fa-calendar"></i>
+Weekly Bible Study
+</div>
+
+<div>
+<i class="fas fa-clock"></i>
+<span class="service-time">Time to be announced</span>
+</div>
+
+<div>
+<i class="fas fa-map-marker-alt"></i>
+KFGC Main Church
+</div>
+
+</div>
+
+<a href="#contact" class="service-link">
+Join This Service
+</a>
+
+</div>
+
+</div>
+
+
+<!-- PRAYER -->
+
+<div class="service-card">
+
+<div class="service-top">
+
+<div class="service-icon">
+<i class="fas fa-hands-praying"></i>
+</div>
+
+<h3>Prayer Meeting</h3>
+
+</div>
+
+<div class="service-body">
+
+<p>
+Come together in prayer, intercession and thanksgiving
+as we seek God's presence.
+</p>
+
+<div class="service-info">
+
+<div>
+<i class="fas fa-calendar"></i>
+Weekly Prayer Meeting
+</div>
+
+<div>
+<i class="fas fa-clock"></i>
+<span class="service-time">Time to be announced</span>
+</div>
+
+<div>
+<i class="fas fa-map-marker-alt"></i>
+KFGC Main Church
+</div>
+
+</div>
+
+<a href="#contact" class="service-link">
+Join This Service
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</main>
+
+
+<!-- WEEKLY MINISTRIES -->
+
+<section class="program-section">
+
+<div class="section-heading">
+
+<div class="eyebrow">ONE CHURCH, MANY MINISTRIES</div>
+
+<h2>Our Church Ministries</h2>
+
+<p>
+Discover a place to belong, serve and grow.
+</p>
+
+</div>
+
+<div class="program-grid">
+
+<div class="program-card">
+<i class="fas fa-child"></i>
+<h3>Children's Ministry</h3>
+<p>Helping children discover God's love and grow in faith.</p>
+</div>
+
+<div class="program-card">
+<i class="fas fa-users"></i>
+<h3>Youth Ministry</h3>
+<p>Equipping young people to live for Christ.</p>
+</div>
+
+<div class="program-card">
+<i class="fas fa-female"></i>
+<h3>Women's Ministry</h3>
+<p>Building women through prayer, fellowship and God's Word.</p>
+</div>
+
+<div class="program-card">
+<i class="fas fa-male"></i>
+<h3>Men's Ministry</h3>
+<p>Encouraging men to lead lives of faith and service.</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ONLINE SERVICES -->
+
+<section class="container" id="online">
+
+<div class="section-heading">
+
+<div class="eyebrow">STAY CONNECTED</div>
+
+<h2>Worship With Us Online</h2>
+
+<p>
+You can remain connected to KFGC wherever you are.
+</p>
+
+</div>
+
+<div class="online-section">
+
+<div class="online-image">
+<i class="fab fa-youtube"></i>
+</div>
+
+<div class="online-content">
+
+<h2>Experience KFGC Online</h2>
+
+<p>
+Watch our church services, sermons, worship sessions
+and special church programmes through our official
+YouTube channel.
+</p>
+
+<a href="https://www.youtube.com/@KIRINDAFULLGOSPELCHURCHNYENDO"
+target="_blank" rel="noopener"
+class="btn btn-gold">
+
+<i class="fab fa-youtube"></i>
+Visit Our YouTube Channel
+
+</a>
+
+</div>
+
+</div>
+
+
+<!-- BIBLE VERSE -->
+
+<div class="verse-section">
+
+<i class="fas fa-quote-left"></i>
+
+<h2>"For where two or three gather in my name,
+there am I with them."</h2>
+
+<p>Matthew 18:20</p>
+
+<strong>Join us as we grow together in Christ.</strong>
+
+</div>
+
+
+<!-- CONTACT -->
+
+<div class="contact-section" id="contact">
+
+<h2>We Look Forward to Worshipping With You!</h2>
+
+<p>
+Whether you are visiting for the first time or looking
+for a church family, you are welcome at KFGC.
+</p>
+
+<a href="https://www.google.com/maps/search/?api=1&query=Kirinda+Full+Gospel+Church+Nyendo+Masaka+Uganda"
+target="_blank" rel="noopener"
+class="btn btn-gold">
+
+<i class="fas fa-map-marker-alt"></i>
+Find Our Church
+
+</a>
+
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<p>
+<strong>KIRINDA FULL GOSPEL CHURCH</strong>
+</p>
+
+<p>Nyendo - Masaka, Uganda</p>
+
+<p style="margin-top:12px">
+&copy; 2026 KFGC Media App. All Rights Reserved.
+</p>
+
+</footer>
+
+</body>
+  </html>
