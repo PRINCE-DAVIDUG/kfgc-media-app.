@@ -1,227 +1,412 @@
-/* ===============================
-   TESTIMONIALS PAGE STYLES
-=============================== */
-/* HEADER */
-.header {
-    background-color: #0A1A44; /* Navy Blue */
-    color: white;
-    padding: 10px;
-    display: flex;
-    justify-content:space-between;
-    justify-content: center;
-    align-items: center;
-    position: fixed;
-    top: 0;
-    width: 100%;
-    height: 60px;
-    z-index: 1200;
+/* =========================================
+   KFGC TESTIMONIALS
+   LIGHT & DARK THEME SUPPORT
+========================================= */
+
+* {
+    box-sizing: border-box;
 }
 
-.logo img {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  object-fit: cover;
-}
 body {
-    margin-top: 80px;
-    background-color: #f0f4f8;
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --text: #08203a;
+    --secondary: #374151;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --input-bg: #ffffff;
+    --shadow: rgba(8,32,58,0.12);
+    --gold: #d9a441;
+    --navy: #08203a;
+
+    margin: 0;
+    padding-top: 60px;
+
     font-family: Arial, sans-serif;
+
+    background: var(--bg);
+    color: var(--text);
+
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* =========================================
+   DARK THEME
+========================================= */
+
+body.dark {
+    --bg: #071321;
+    --card: #10243a;
+    --text: #f1f5f9;
+    --secondary: #e2e8f0;
+    --muted: #a7b4c5;
+    --border: #34485e;
+    --input-bg: #0b1b2d;
+    --shadow: rgba(0,0,0,0.35);
+    --gold: #e5b54b;
+    --navy: #d9a441;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+    background: linear-gradient(135deg,#08203a,#0a1a44);
+    color: white;
+
+    height: 60px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: fixed;
+    inset: 0 0 auto 0;
+
+    z-index: 1200;
+
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
 }
 
 .back-button {
     position: absolute;
-    left: 10px;
-    font-size: 18px;
-    color: goldenrod;
+    left: 14px;
+
+    color: #d9a441;
+
+    font-size: 1rem;
+    font-weight: 600;
+
     text-decoration: none;
 }
-.theme-toggle {
-    position: absolute;
-    right: 40px;
-    cursor: pointer;
-}
-    
 
-
-/* Dark Theme */
-body.dark {
-    background-color: #222;
-    color: #f9f9f9;
+.back-button:hover {
+    text-decoration: underline;
 }
 
-body.dark .testimonial-card,
-body.dark .testimonial-form {
-    background-color: #333;
-    color: #f9f9f9;
-    box-shadow: 0 4px 8px rgba(255,255,255,0.1);
+.logo img {
+    width: 46px;
+    height: 46px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+    border: 2px solid #d9a441;
 }
 
-body.dark .testimonial-message {
-    color: #f1f1f1;
+/* =========================================
+   PAGE INTRODUCTION
+========================================= */
+
+.text-center {
+    text-align: center;
+    padding: 30px 15px 15px;
 }
 
+.text-center h1 {
+    color: var(--text);
 
-* {
-  box-sizing: border-box;
-  font-family: "Segoe UI", sans-serif;
+    font-size: clamp(23px,4vw,32px);
+
+    margin: 5px 0;
+
 }
 
-body {
-  margin: 0;
-  background: #f4f6f8;
-  color: #222;
+.text-center p {
+    color: var(--muted);
+
+    font-size: 15px;
+
+    margin-top: 12px;
 }
 
-.topbar {
-  background: #0a1f44;
-  color: #fff;
-  padding: 12px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.topbar img {
-  height: 40px;
-}
-
-.topbar a {
-  color: #fff;
-  text-decoration: none;
-}
+/* =========================================
+   MAIN WRAPPER
+========================================= */
 
 .wrapper {
-  padding: 15px;
-  max-width: 900px;
-  margin: auto;
+    width: 92%;
+    max-width: 1000px;
+
+    margin: 20px auto 50px;
 }
 
+/* =========================================
+   FORM CARD
+========================================= */
+
 .form-card {
-  background: #fff;
-  padding: 20px;
-  border-radius: 14px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-  margin-bottom: 30px;
+    background: var(--card);
+
+    padding: 25px;
+
+    border-radius: 18px;
+
+    box-shadow: 0 15px 35px var(--shadow);
+
+    margin-bottom: 35px;
+
+    transition: background 0.3s ease;
 }
 
 .form-card h2 {
-  margin-bottom: 15px;
+    text-align: center;
+
+    color: var(--text);
+
+    font-size: 23px;
+
+    margin-top: 0;
+    margin-bottom: 22px;
 }
 
-form input,
-form textarea {
-  width: 100%;
-  padding: 12px;
-  margin-bottom: 12px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
+/* =========================================
+   FORM INPUTS
+========================================= */
+
+#testimonial-form input,
+#testimonial-form textarea {
+
+    display: block;
+
+    width: 100%;
+
+    padding: 14px;
+
+    margin-bottom: 16px;
+
+    background: var(--input-bg);
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    font-size: 15px;
+
+    font-family: inherit;
+
+    transition: all 0.25s ease;
+
 }
 
-form textarea {
-  min-height: 100px;
-  resize: vertical;
+#testimonial-form input::placeholder,
+#testimonial-form textarea::placeholder {
+    color: var(--muted);
 }
 
-form button {
-  width: 100%;
-  background: #0a1f44;
-  color: #fff;
-  padding: 12px;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  cursor: pointer;
+#testimonial-form input:focus,
+#testimonial-form textarea:focus {
+
+    outline: none;
+
+    border-color: #d9a441;
+
+    box-shadow: 0 0 0 3px rgba(217,164,65,0.2);
+
 }
 
-form button:hover {
-  background: #123070;
+#testimonial-form textarea {
+
+    min-height: 140px;
+
+    resize: vertical;
+
 }
+
+/* File input */
+
+#testimonial-form input[type="file"] {
+    cursor: pointer;
+}
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+#testimonial-form button {
+
+    width: 100%;
+
+    padding: 14px;
+
+    background: linear-gradient(135deg,#d9a441,#f2c46d);
+
+    color: #08203a;
+
+    border: none;
+
+    border-radius: 999px;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+
+}
+
+#testimonial-form button:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 10px 25px rgba(217,164,65,0.35);
+
+}
+
+#testimonial-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =========================================
+   TESTIMONIAL SECTION
+========================================= */
 
 .section-title {
-  margin-bottom: 15px;
+
+    text-align: center;
+
+    color: var(--text);
+
+    font-size: 25px;
+
+    margin-bottom: 25px;
+
 }
+
+/* =========================================
+   TESTIMONIAL CARDS
+========================================= */
 
 .cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 15px;
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+
+    gap: 20px;
+
 }
 
-.testimonial-card {
-  background: #fff;
-  border-radius: 14px;
-  padding: 16px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+/* Individual cards */
+
+.cards > * {
+
+    background: var(--card);
+
+    color: var(--text);
+
+    padding: 20px;
+
+    border-radius: 16px;
+
+    border: 1px solid var(--border);
+
+    box-shadow: 0 8px 25px var(--shadow);
+
+    transition: all 0.3s ease;
+
 }
 
-.testimonial-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.cards > *:hover {
+
+    transform: translateY(-4px);
+
 }
 
-.testimonial-header img {
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
-  object-fit: cover;
+/* Testimonial headings */
+
+.cards h3,
+.cards h4 {
+
+    color: var(--text);
+
 }
 
-.testimonial-message {
-  margin-top: 12px;
-  font-style: italic;
+/* Testimonial text */
+
+.cards p {
+
+    color: var(--secondary);
+
+    line-height: 1.7;
+
 }
+
+/* Testimonial images */
+
+.cards img {
+
+    max-width: 100%;
+
+    height: auto;
+
+    border-radius: 12px;
+
+    object-fit: cover;
+
+}
+
+/* =========================================
+   FOOTER
+========================================= */
 
 .footer {
-  background: #0A1A44;
-  color: #fff;
-  text-align: center;
-  padding: 15px;
-  margin-top: 40px;
+
+    margin-top: 40px;
+
+    background: #06182c;
+
+    color: white;
+
+    padding: 25px 15px;
+
+    text-align: center;
+
 }
 
-.dp {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid #0a1f44;
+.footer p {
+
+    font-size: 13px;
+
+    margin: 5px 0;
+
 }
 
-.date {
-  font-size: 12px;
-  color: #777;
-}
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
 
-.reactions {
-  display: flex;
-  gap: 10px;
-  margin-top: 12px;
-}
+@media(max-width:600px) {
 
-.reactions button {
-  background: #eef2f7;
-  border: none;
-  padding: 6px 12px;
-  border-radius: 20px;
-  cursor: pointer;
-  font-size: 14px;
-}
+    .text-center {
+        padding: 25px 12px 10px;
+    }
 
-.reactions button:hover {
-  background: #dfe6f1;
-}
-/* Fade-in animation for testimonials */
-.fade-in {
-  opacity: 0;
-  transform: translateY(15px);
-  animation: fadeInUp 0.5s forwards;
-}
+    .text-center h1 {
+        font-size: 23px;
+    }
 
-@keyframes fadeInUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-   }
+    .wrapper {
+        width: 94%;
+    }
+
+    .form-card {
+        padding: 20px 15px;
+    }
+
+    .form-card h2 {
+        font-size: 20px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+}
