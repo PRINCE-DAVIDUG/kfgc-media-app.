@@ -12,179 +12,322 @@
 </head>
 <body>
 <style>
-    /* =========================================================
-   KFGC Prayer Request — Restyled
-   Theme: Navy Blue & Gold
-   ========================================================= */
+/* =========================================
+   KFGC PRAYER REQUEST
+   LIGHT & DARK THEME SUPPORT
+========================================= */
 
-/* Page spacing fix for fixed header */
-body {
-  padding-top: 40px;
-  background: #f4f6fa;
+* {
+    box-sizing: border-box;
 }
 
-/* ===== HEADER ===== */
+/* =========================================
+   LIGHT THEME (DEFAULT)
+========================================= */
+
+body {
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --text: #08203a;
+    --text-secondary: #374151;
+    --muted: #64748b;
+    --input-bg: #ffffff;
+    --input-border: #cbd5e1;
+    --shadow: rgba(8, 32, 58, 0.15);
+    --focus: rgba(217, 164, 65, 0.25);
+    --gold: #d9a441;
+    --navy: #08203a;
+    --header-text: #ffffff;
+
+    margin: 0;
+    padding-top: 60px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* =========================================
+   DARK THEME
+========================================= */
+
+body.dark {
+    --bg: #071321;
+    --card: #10243a;
+    --text: #f1f5f9;
+    --text-secondary: #e2e8f0;
+    --muted: #a7b4c5;
+    --input-bg: #0b1b2d;
+    --input-border: #34485e;
+    --shadow: rgba(0, 0, 0, 0.35);
+    --focus: rgba(217, 164, 65, 0.15);
+    --gold: #e5b54b;
+    --navy: #d9a441;
+    --header-text: #ffffff;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
 .header {
-  background: linear-gradient(135deg, #08203a, #0a1a44);
-  color: #ffffff;
-  height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: fixed;
-  inset: 0 0 auto 0;
-  z-index: 1200;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    background: linear-gradient(135deg, #08203a, #0a1a44);
+    color: #ffffff;
+
+    height: 60px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: fixed;
+    inset: 0 0 auto 0;
+
+    z-index: 1200;
+
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
 }
 
 .back-button {
-  position: absolute;
-  left: 14px;
-  color: #d9a441;
-  font-size: 1rem;
-  font-weight: 600;
-  text-decoration: none;
+    position: absolute;
+    left: 14px;
+
+    color: #d9a441;
+    font-size: 1rem;
+    font-weight: 600;
+
+    text-decoration: none;
 }
 
 .back-button:hover {
-  text-decoration: underline;
+    text-decoration: underline;
 }
 
 .logo img {
-  height: 46px;
-  border-radius: 50%;
-  border: 2px solid #d9a441;
+    height: 46px;
+    width: 46px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+    border: 2px solid #d9a441;
 }
 
-/* ===== CONTAINER ===== */
+/* =========================================
+   CONTAINER
+========================================= */
+
 .container {
-  max-width: 520px;
-  margin: 2.5rem auto;
-  padding: 1rem;
+    max-width: 520px;
+    margin: 2.5rem auto;
+    padding: 1rem;
 }
 
-/* ===== CARD ===== */
+/* =========================================
+   CARD
+========================================= */
+
 .card {
-  background: #ffffff;
-  border-radius: 18px;
-  padding: 2rem 1.8rem;
-  box-shadow: 0 20px 40px rgba(8, 32, 58, 0.15);
+    background: var(--card);
+
+    border-radius: 18px;
+    padding: 2rem 1.8rem;
+
+    box-shadow: 0 20px 40px var(--shadow);
+
+    transition: background 0.3s ease;
 }
 
 .card h3 {
-  text-align: center;
-  color: #08203a;
-  font-size: 1.6rem;
-  margin-bottom: 1.5rem;
+    text-align: center;
+
+    color: var(--text);
+
+    font-size: 1.6rem;
+    margin: 0 0 1.5rem;
 }
 
-/* ===== FORM ===== */
+/* =========================================
+   FORM LABELS
+========================================= */
+
 label {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #374151;
+    display: block;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    color: var(--text-secondary);
+
+    margin-bottom: 5px;
 }
+
+/* =========================================
+   INPUTS
+========================================= */
 
 input,
 textarea {
-  width: 100%;
-  padding: 0.75rem;
-  margin-top: 0.3rem;
-  margin-bottom: 1rem;
-  border-radius: 10px;
-  border: 1px solid #cbd5e1;
-  font-size: 0.95rem;
-  transition: border 0.2s ease, box-shadow 0.2s ease;
+    display: block;
+
+    width: 100%;
+
+    padding: 0.85rem;
+
+    margin-bottom: 1rem;
+
+    border-radius: 10px;
+
+    border: 1px solid var(--input-border);
+
+    background: var(--input-bg);
+    color: var(--text);
+
+    font-size: 0.95rem;
+    font-family: inherit;
+
+    transition: all 0.25s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--muted);
 }
 
 input:focus,
 textarea:focus {
-  outline: none;
-  border-color: #d9a441;
-  box-shadow: 0 0 0 3px rgba(217, 164, 65, 0.25);
+    outline: none;
+
+    border-color: #d9a441;
+
+    box-shadow: 0 0 0 3px var(--focus);
 }
 
 textarea {
-  min-height: 120px;
-  resize: vertical;
+    min-height: 120px;
+    resize: vertical;
 }
 
-/* ===== BUTTON ===== */
+/* =========================================
+   BUTTON
+========================================= */
+
 button {
-  width: 100%;
-  padding: 0.9rem;
-  background: linear-gradient(135deg, #d9a441, #f2c46d);
-  color: #08203a;
-  border: none;
-  border-radius: 999px;
-  font-size: 1rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+    width: 100%;
+
+    padding: 0.9rem;
+
+    background: linear-gradient(135deg, #d9a441, #f2c46d);
+
+    color: #08203a;
+
+    border: none;
+    border-radius: 999px;
+
+    font-size: 1rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
 }
 
 button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(217, 164, 65, 0.5);
+    transform: translateY(-2px);
+
+    box-shadow: 0 10px 25px rgba(217,164,65,0.35);
 }
 
 button:disabled {
-  background: #cbd5e1;
-  color: #6b7280;
-  box-shadow: none;
+    background: #64748b;
+    color: #ffffff;
+
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
 }
 
-/* ===== MESSAGES ===== */
+/* =========================================
+   SUCCESS & ERROR MESSAGES
+========================================= */
+
 .msg {
-  text-align: center;
-  margin-top: 1rem;
-  font-size: 0.9rem;
-  display: none;
+    text-align: center;
+
+    margin-top: 1rem;
+
+    font-size: 0.9rem;
+
+    display: none;
 }
 
 .success {
-  color: #15803d;
+    color: #16a34a;
 }
 
 .error {
-  color: #b91c1c;
+    color: #ef4444;
 }
 
-/* ===== FOOTER ===== */
+body.dark .success {
+    color: #4ade80;
+}
+
+body.dark .error {
+    color: #f87171;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
 .footer {
-  margin-top: 3rem;
-  background: #06182c;
-  color: #ffffff;
-  padding: 2rem 1rem;
-  text-align: center;
+    margin-top: 3rem;
+
+    background: #06182c;
+    color: #ffffff;
+
+    padding: 2rem 1rem;
+
+    text-align: center;
 }
 
 .footer a {
-  color: #d9a441;
-  text-decoration: none;
-  font-weight: 500;
+    color: #d9a441;
+
+    text-decoration: none;
+    font-weight: 500;
 }
 
 .footer a:hover {
-  text-decoration: underline;
+    text-decoration: underline;
 }
 
 .footer p {
-  font-size: 0.85rem;
-  margin-top: 0.6rem;
+    font-size: 0.85rem;
+    margin-top: 0.6rem;
 }
 
-/* ===== MOBILE ===== */
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
 @media (max-width: 480px) {
-  .card {
-    padding: 1.5rem 1.2rem;
-  }
 
-  .card h3 {
-    font-size: 1.4rem;
-  }
+    .card {
+        padding: 1.5rem 1.2rem;
+    }
+
+    .card h3 {
+        font-size: 1.4rem;
+    }
+
+    .container {
+        margin: 1.5rem auto;
+    }
+
 }
-</style>
+    </style>
 </head>
 
 <body>
