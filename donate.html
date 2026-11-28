@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08203a">
 <title>Give & Donate | Kirinda Full Gospel Church</title>
-<style>
+<script src="script.js" defer></script>
+  
+  <style>
 :root{
   --navy:#08203a;--navy2:#0d2e58;--gold:#e5b52e;--ink:#14243a;
   --muted:#65748a;--paper:#f4f7fb;--white:#fff;--line:#e3eaf2;
@@ -63,6 +65,112 @@ footer strong{color:var(--gold)}
  .steps{grid-template-columns:1fr 1fr}
  .prayer{display:block}.prayer .phones{margin:12px 0}
 }
+
+   /* ==============================
+   KFGC DONATION PAGE DARK THEME
+============================== */
+
+body.dark{
+  --paper:#081522;
+  --ink:#e8eef7;
+  --muted:#aab8ca;
+  --white:#13263a;
+  --line:#263d55;
+  --shadow:0 12px 35px rgba(0,0,0,.25);
+
+  background:var(--paper);
+  color:var(--ink);
+}
+
+/* Header */
+body.dark header{
+  background:linear-gradient(115deg,#030d19,#102d4d);
+}
+
+/* Hero */
+body.dark .hero{
+  background:#06172a;
+}
+
+/* Poster container */
+body.dark .poster-wrap{
+  background:#13263a;
+}
+
+/* Section headings */
+body.dark .section-title{
+  color:#f4c85d;
+}
+
+/* Giving cards */
+body.dark .giving-card{
+  background:#13263a;
+  border-color:var(--line);
+  box-shadow:0 5px 18px rgba(0,0,0,.2);
+}
+
+body.dark .giving-card h3{
+  color:#f4c85d;
+}
+
+body.dark .giving-card .icon{
+  background:#203b57;
+  color:#f4c85d;
+}
+
+/* Payment cards */
+body.dark .payment{
+  background:#13263a;
+  border-color:var(--line);
+  box-shadow:0 5px 18px rgba(0,0,0,.2);
+}
+
+body.dark .payment h3{
+  color:#f4c85d;
+}
+
+body.dark .number{
+  color:#fff;
+}
+
+/* Giving steps */
+body.dark .step{
+  background:#13263a;
+  border-color:var(--line);
+}
+
+body.dark .step h4{
+  color:#f4c85d;
+}
+
+/* Prayer section */
+body.dark .prayer{
+  background:linear-gradient(115deg,#030d19,#123c66);
+}
+
+/* Footer */
+body.dark footer{
+  background:#020b14;
+}
+
+/* Buttons */
+body.dark .dial,
+body.dark .prayer a{
+  color:#10243b;
+}
+
+/* Smooth transition */
+body,
+header,
+.hero,
+.poster-wrap,
+.giving-card,
+.payment,
+.step,
+.prayer,
+footer{
+  transition:background .3s ease,color .3s ease,border-color .3s ease;
+  }
 </style>
 </head>
 <body>
