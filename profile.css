@@ -201,5 +201,186 @@ body.profile-page { margin: 0; background: var(--page-bg); color: var(--ink); fo
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
 
+/* =====================================
+   KFGC PROFILE — DARK & LIGHT THEMES
+===================================== */
 
+/* LIGHT THEME */
+body.profile-page {
+    --ink: #17263b;
+    --muted: #718096;
+    --line: #e4eaf2;
+    --surface: #ffffff;
+    --page-bg: #f4f7fb;
+    --field-bg: #fbfcfe;
+    --field-text: #17263b;
+    --soft-bg: #f1f4f8;
+    --card-border: #e9eef5;
+    --card-heading: #071f3d;
+    --link-text: #34445a;
+
+    background: var(--page-bg);
+    color: var(--ink);
+}
+
+/* DARK THEME */
+body.profile-page.dark {
+    --ink: #edf3fb;
+    --muted: #a8b7ca;
+    --line: #294058;
+    --surface: #10243a;
+    --page-bg: #071321;
+    --field-bg: #0b1b2d;
+    --field-text: #edf3fb;
+    --soft-bg: #172e46;
+    --card-border: #263d55;
+    --card-heading: #f4c46b;
+    --link-text: #dce6f2;
+
+    background: var(--page-bg);
+    color: var(--ink);
+}
+
+/* MAIN PANELS */
+.profile-page .panel {
+    background: var(--surface);
+    border-color: var(--card-border);
+}
+
+.profile-page .panel-heading h2,
+.profile-page .account-links h2,
+.profile-page .member-card h2 {
+    color: var(--card-heading);
+}
+
+/* COMPLETION PANEL */
+.profile-page .completion-panel {
+    background: var(--surface);
+}
+
+.profile-page .completion-number {
+    color: var(--card-heading);
+}
+
+.profile-page .progress-track {
+    background: var(--soft-bg);
+}
+
+/* FORM FIELDS */
+.profile-page .form-field > label {
+    color: var(--ink);
+}
+
+.profile-page .input-with-icon {
+    background: var(--field-bg);
+    border-color: var(--line);
+}
+
+.profile-page .input-with-icon input {
+    color: var(--field-text);
+}
+
+.profile-page .input-with-icon input::placeholder {
+    color: var(--muted);
+}
+
+.profile-page .input-readonly {
+    background: var(--soft-bg);
+}
+
+.profile-page .input-with-icon > i {
+    color: var(--muted);
+}
+
+/* PROFILE IMAGE EDITOR */
+.profile-page .profile-picture-editor {
+    border-color: var(--line);
+}
+
+.profile-page .picture-editor-copy h3 {
+    color: var(--ink);
+}
+
+.profile-page .picture-preview {
+    background: var(--soft-bg);
+    border-color: var(--surface);
+}
+
+/* BUTTONS */
+.profile-page .secondary-button,
+.profile-page .outline-button {
+    background: var(--soft-bg);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+.profile-page .secondary-button:hover,
+.profile-page .outline-button:hover {
+    background: var(--card-border);
+}
+
+/* QUICK ACTION CARDS */
+.profile-page .action-card {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+.profile-page .action-card:hover {
+    border-color: var(--kfgc-gold);
+}
+
+/* MEMBER CARD */
+.profile-page .member-card {
+    background: var(--surface);
+}
+
+.profile-page .member-card .muted {
+    color: var(--muted);
+}
+
+/* ACCOUNT LINKS */
+.profile-page .account-links a {
+    color: var(--link-text);
+    border-color: var(--line);
+}
+
+.profile-page .account-links a:hover {
+    color: var(--kfgc-gold);
+}
+
+/* VERSE CARD */
+.profile-page .verse-card {
+    background: linear-gradient(145deg, #071f3d, #104875);
+}
+
+/* PROFILE HERO */
+.profile-page .profile-hero {
+    background:
+        radial-gradient(circle at 82% 10%, rgba(240,120,36,.35), transparent 28%),
+        linear-gradient(120deg, #06172d, #0b3158 60%, #123f68);
+}
+
+/* UPLOAD AND FORM MESSAGES */
+.profile-page .selected-file-name,
+.profile-page .field-help {
+    color: var(--muted);
+}
+
+/* DARK THEME FOOTER */
+body.profile-page.dark .profile-footer {
+    background: #06101d;
+}
+
+/* SMOOTH TRANSITION */
+.profile-page,
+.profile-page .panel,
+.profile-page .action-card,
+.profile-page .input-with-icon,
+.profile-page .account-links a {
+    transition:
+        background-color .25s ease,
+        color .25s ease,
+        border-color .25s ease;
+}
                               
