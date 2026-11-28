@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Today Community</title>
+<style>
+:root{--ink:#171717;--muted:#777;--accent:#f0445b;--navy:#08203a;--gold:#d9a441;--bg:#f7f7f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.app{max-width:760px;min-height:100vh;margin:auto;background:#fff;padding-bottom:94px;box-shadow:0 0 30px #00000008}
+.topbar{height:88px;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;background:#fff;position:sticky;top:0;z-index:5}
+.brand{font-size:29px;font-weight:800;letter-spacing:-1px}.brand span{color:#777;font-weight:600}
+.top-actions{display:flex;align-items:center;gap:24px}.top-icon{border:0;background:none;font-size:27px;position:relative;color:#111;padding:5px}
+.badge{position:absolute;right:-7px;top:-7px;background:var(--accent);color:white;border-radius:50%;font-size:12px;width:23px;height:23px;display:grid;place-items:center}
+.underline{height:4px;width:124px;background:var(--accent);margin:0 28px 28px}
+main{padding:0 28px}
+.welcome{font-size:25px;line-height:1.25;font-weight:700;margin:0 0 28px}
+.verse-card{height:560px;border-radius:30px;overflow:hidden;position:relative;color:white;padding:34px;background:linear-gradient(180deg,#10101820 0%,#15100b55 40%,#000e 100%),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=85') center/cover}
+.verse-label{font-size:20px;margin-bottom:12px;text-shadow:0 2px 8px #0008}
+.reference{font-size:29px;font-weight:700;text-shadow:0 2px 8px #0008}
+.verse-text{position:absolute;left:34px;right:34px;top:42%;font-family:Georgia,serif;font-size:clamp(24px,4vw,34px);line-height:1.42;text-shadow:0 2px 8px #000}
+.verse-actions{position:absolute;left:24px;right:24px;bottom:30px;display:flex;justify-content:space-around;gap:8px}
+.action{border:0;background:transparent;color:white;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px;min-width:62px}
+.action .symbol{font-size:31px;line-height:1}.action.active{color:#ff7183}
+.content-card{margin-top:28px;border-radius:28px;padding:22px;background:#fff;box-shadow:0 8px 32px #172b4410;display:flex;align-items:center;gap:20px;min-height:190px}
+.card-copy{flex:1;min-width:0}.pill{display:inline-block;background:#eee;border-radius:20px;padding:5px 12px;font-size:13px;margin-bottom:14px}
+.eyebrow{color:#777;font-size:17px;margin-bottom:10px}.card-title{font-size:23px;font-weight:700;line-height:1.25;margin-bottom:12px}.duration{color:#777;font-size:16px}
+.thumb{width:34%;height:150px;object-fit:cover;border-radius:18px}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(760px,100%);height:90px;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;align-items:center;z-index:10;padding:7px 5px max(7px,env(safe-area-inset-bottom))}
+.nav-item{border:0;background:none;color:#666;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;font-weight:600;min-width:55px}
+.nav-item .nav-icon{font-size:28px;line-height:1}.nav-item.active{color:#111}
+.toast{position:fixed;bottom:105px;left:50%;transform:translateX(-50%);background:#17202a;color:white;padding:12px 18px;border-radius:24px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;white-space:nowrap}.toast.show{opacity:1}
+@media(max-width:480px){.topbar{padding:16px 22px;height:80px}.brand{font-size:25px}.underline{margin-left:22px;margin-bottom:24px}main{padding:0 20px}.welcome{font-size:22px}.verse-card{height:540px;padding:27px;border-radius:28px}.verse-text{left:27px;right:27px;font-size:27px}.reference{font-size:25px}.content-card{padding:18px;min-height:165px;gap:14px}.thumb{height:130px;width:34%}.card-title{font-size:20px}.bottom-nav{height:86px}.nav-item{font-size:12px}.nav-item .nav-icon{font-size:26px}}
+
+  [hidden]{
+display:none !important;
+}
+
+#biblePage h3{
+margin:15px 0;
+}
+
+#biblePage .verse{
+padding:15px 5px;
+border-bottom:1px solid #eee;
+line-height:2;
+font-size:17px;
+}
+
+  #biblePage #content{
+background:#fff;
+border-radius:18px;
+padding:15px;
+margin-top:15px;
+}
+
+#biblePage .verse{
+font-family:Georgia,serif;
+font-size:19px;
+line-height:2;
+color:#252525;
+padding:17px 5px;
+border-bottom:1px solid #eee;
+}
+
+#biblePage .verse strong{
+color:#d9a441;
+font-size:16px;
+}
+
+
+#biblePage .verse strong{
+color:#d9a441;
+margin-right:8px;
+}
+
+
+#biblePage select{
+width:100%;
+padding:13px 8px;
+border:1px solid #e5e5e5;
+border-radius:12px;
+background:#f9fafb;
+color:#08203a;
+font-size:14px;
+outline:none;
+}
+
+#biblePage select:focus{
+border-color:#d9a441;
+box-shadow:0 0 0 3px #d9a44125;
+}
+
+#biblePage textarea{
+font:inherit;
+}
+  
+  #biblePage{
+background:#f7f7f8;
+min-height:100vh;
+}
+
+#biblePage h2{
+font-size:25px;
+}
+
+#biblePage .content-card{
+border:1px solid #f0f0f0;
+box-shadow:0 5px 20px #172b4408;
+}
+
+#biblePage button{
+transition:transform .2s, opacity .2s;
+}
+
+#biblePage button:active{
+transform:scale(.97);
+}
+  
+  #audioStatus{
+color:#777;
+font-size:12px;
+margin-top:12px;
+}
+
+#biblePage .content-card button{
+padding:10px 14px;
+border-radius:10px;
+margin:4px 3px;
+background:#08203a;
+color:white;
+}
+
+#biblePage #completeDev{
+background:#d9a441;
+color:#08203a;
+font-weight:bold;
+}
+
+#biblePage #bookmarkPanel{
+background:#fff;
+}
+  /* VERSE ACTIONS CARD */
+
+.verse-actions-card{
+  background:#ffffff;
+  border:1px solid #e8edf3;
+  border-radius:16px;
+  padding:16px;
+  margin-top:12px;
+  box-shadow:0 3px 12px rgba(8,32,58,0.06);
+  
+}
+
+.verse-actions-title{
+  font-size:14px;
+  font-weight:700;
+  color:#08203a;
+  margin-bottom:14px;
+}
+
+.verse-actions-card .verse-actions{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:6px;
+}
+
+.verse-actions-card .action{
+  border:0;
+  background:#f4f6fa;
+  border-radius:10px;
+  padding:10px 8px;
+  color:#08203a;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  flex:1;
+  font-size:11px;
+  cursor:pointer;
+}
+
+.verse-actions-card .symbol{
+  font-size:20px;
+  color:#d9a441;
+}
+  /* FIX VERSE ACTIONS POSITION */
+
+.verse-actions-card .verse-actions{
+  position:static !important;
+  inset:auto !important;
+  transform:none !important;
+  width:100%;
+  margin:0;
+}
+
+.verse-actions-card{
+  position:relative;
+  display:block;
+}
+  .plan-card{
+background:#fff;
+border:1px solid #e8edf3;
+border-radius:16px;
+padding:18px;
+margin-bottom:14px;
+box-shadow:0 3px 12px rgba(8,32,58,.06);
+}
+
+.plan-card h3{
+color:#08203a;
+font-size:17px;
+margin-bottom:9px;
+}
+
+.plan-card p{
+color:#777;
+font-size:13px;
+line-height:1.6;
+margin-bottom:15px;
+}
+
+.plan-card button{
+background:#08203a;
+color:#fff;
+border:0;
+border-radius:9px;
+padding:11px 20px;
+font-weight:600;
+cursor:pointer;
+}
+
+.plan-card button:active{
+background:#d9a441;
+}
+  </style>
+  
+  
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">KFGC BIBLE <span>Community</span></div>
+    <div class="top-actions">
+     <a href="javascript:history.back()" class="back-button">
+    <i class="fas fa-arrow-left"></i> Back
+  </a>
+      </div>
+  </header>
+  <div class="underline"></div>
+<main id="homePage">
+
+<h1 class="welcome" id="greetingText">
+Good Morning, KFGC ESTEEMED MEMBER
+</h1>
+   <!-- VERSE OF THE DAY -->
+<section class="verse-card" aria-label="Verse of the day">
+
+  <div class="verse-label">Verse of the Day</div>
+
+  <div class="reference" id="reference">
+    Loading today's scripture...
+  </div>
+
+  <div class="verse-text" id="verseText">
+    Please wait while we prepare today's Word.
+  </div>
+
+</section>
+
+
+<!-- VERSE ACTIONS CARD -->
+<section class="verse-actions-card">
+
+  <div class="verse-actions-title">Verse Actions</div>
+
+  <div class="verse-actions">
+
+    <button class="action" id="likeBtn" onclick="toggleLike()">
+      <span class="symbol">♡</span>
+      <span id="likes">210k</span>
+    </button>
+
+    <button class="action" onclick="shareVerse()">
+      <span class="symbol">•</span>
+      <span>Share</span>
+    </button>
+
+    <button class="action" id="dailySaveBtn" onclick="saveDailyVerse()">
+      <span class="symbol">☆</span>
+      <span>Save</span>
+    </button>
+
+    <button class="action" onclick="notify('More verse options coming soon')">
+      <span class="symbol">•••</span>
+      <span>More</span>
+    </button>
+
+  </div>
+
+</section>
+   
+    <article class="content-card" onclick="openPlan()" style="cursor:pointer;">
+      <div class="card-copy">
+        <div class="pill">♧ 0</div>
+        <div class="eyebrow">Guided Scripture</div>
+        <div class="card-title">30-Day Bible Challenge</div>
+        <div class="duration">▶ &nbsp;2-5 min</div>
+      </div>
+      <img class="thumb" src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=600&q=80" alt="Open Bible">
+    </article>
+   
+    <article class="content-card" onclick="openPrayer()" style="cursor:pointer;">
+  <div class="card-copy">
+    <div class="pill">☼ Daily moment</div>
+    <div class="eyebrow">Guided Prayer</div>
+    <div class="card-title">A Prayer for Peace and Strength</div>
+    <div class="duration">▶ &nbsp;3 min · Read prayer</div>
+  </div>
+  <img class="thumb"
+  src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=600&q=80"
+  alt="Sunrise over a peaceful landscape">
+</article>
+     
+    <article class="content-card" onclick="openDevotion()" style="cursor:pointer;">
+      <div class="card-copy">
+        <div class="pill">Your next step</div>
+        <div class="eyebrow">Daily Devotion</div>
+        <div class="card-title">Walking with God Every Day</div>
+        <div class="duration">▶ &nbsp;5 min</div>
+      </div>
+      <img class="thumb" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=600&q=80" alt="Sunlight through a forest">
+    </article>
+  </main>
+
+  <!-- GUIDED PRAYER PAGE -->
+
+<section id="prayerPage" hidden style="padding:25px 28px;">
+
+<button onclick="closePrayer()"
+style="border:0;background:#eee;padding:12px 18px;border-radius:20px;">
+← Back to Home
+</button>
+
+<div style="margin-top:30px;">
+
+<div class="pill">☼ DAILY MOMENT</div>
+
+<h1 style="color:#08203a;font-size:28px;">
+A Prayer for Peace and Strength
+</h1>
+
+<p style="color:#888;margin:12px 0;">
+Today's Guided Prayer · 3 minutes
+</p>
+
+<img
+src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=85"
+style="width:100%;height:220px;object-fit:cover;border-radius:20px;"
+alt="Peaceful sunrise">
+
+<h3 style="color:#d9a441;margin-top:25px;">
+🙏 Let Us Pray
+</h3>
+
+<p style="font-size:18px;line-height:1.8;margin-top:15px;">
+Heavenly Father, thank You for the gift of this new day.
+Fill our hearts with Your peace and strengthen us through every challenge.
+Guide our decisions, protect our families, and help us walk in Your wisdom.
+May Your presence remain with us today and always.
+In Jesus' name, Amen.
+</p>
+
+</div>
+</section>
+  
+  <!-- DAILY DEVOTION PAGE -->
+
+<section id="devotionPage" hidden style="padding:25px 28px;">
+
+<button onclick="closeDevotion()"
+style="border:0;background:#eee;padding:12px 18px;border-radius:20px;">
+← Back to Home
+</button>
+
+<div style="margin-top:30px;">
+
+<div class="pill">YOUR DAILY GROWTH</div>
+
+<h1 style="color:#08203a;font-size:28px;">
+Walking with God Every Day
+</h1>
+
+<p style="color:#888;margin:12px 0;">
+Daily Devotion · 5 minutes
+</p>
+
+<img
+src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=85"
+style="width:100%;height:220px;object-fit:cover;border-radius:20px;"
+alt="Sunlight through a forest">
+
+<h3 style="color:#d9a441;margin-top:25px;">
+📖 Today's Scripture
+</h3>
+
+<p style="font-size:19px;line-height:1.7;">
+Proverbs 3:5-6
+</p>
+
+<p style="font-size:18px;line-height:1.8;">
+Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.
+</p>
+
+<h3 style="color:#d9a441;margin-top:25px;">
+💡 Devotional Message
+</h3>
+
+<p style="font-size:17px;line-height:1.8;">
+Walking with God is a daily journey of faith. Every day gives us an opportunity to trust Him, seek His guidance and follow His Word.
+
+We may not always understand what lies ahead, but God sees the whole journey. When we surrender our plans to Him, He leads us in the right direction.
+
+Let your decisions, words and actions reflect your trust in God today.
+</p>
+
+<h3 style="color:#d9a441;margin-top:25px;">
+💭 Personal Reflection
+</h3>
+
+<p style="font-size:17px;line-height:1.8;">
+What area of your life do you need to surrender to God today?
+</p>
+
+<h3 style="color:#d9a441;margin-top:25px;">
+🙏 Closing Prayer
+</h3>
+
+<p style="font-size:17px;line-height:1.8;">
+Heavenly Father, help me to trust You in everything I do. Guide my steps, strengthen my faith and teach me to depend on Your wisdom every day. In Jesus' name, Amen.
+</p>
+
+<button id="devotionCompleteBtn"
+onclick="markHomeDevotionComplete()"
+style="width:100%;padding:15px;background:#08203a;color:white;border:0;border-radius:12px;margin-top:25px;">
+✓ Mark as Completed
+</button>
+
+<p id="homeDevotionStatus" style="text-align:center;margin-top:15px;"></p>
+
+</div>
+  <!-- DAILY DEVOTIONAL -->
+
+<div class="content-card" style="display:block;background:#08203a;color:white;">
+
+<h3 style="color:#d9a441;">🙏 KFGC DAILY DEVOTIONAL</h3>
+
+<h2 id="devTitle"></h2>
+
+<h3 id="devVerse"></h3>
+
+<p id="devMessage"></p>
+
+<h4>🙏 Today's Prayer</h4>
+
+<p id="devPrayer"></p>
+
+<h4>💭 Reflection</h4>
+
+<p id="devQuestion"></p>
+
+<button id="completeDev"
+onclick="completeDevotional()"
+style="width:100%;padding:14px;background:#d9a441;border:0;border-radius:9px;">
+Mark as Completed ✓
+</button>
+
+<p id="devStatus"></p>
+
+</div>
+
+</section>
+  
+  <!-- 30-DAY BIBLE CHALLENGE -->
+
+<section id="planPage" hidden style="padding:25px 28px;">
+
+<button onclick="closePlan()"
+style="border:0;background:#eee;padding:12px 18px;border-radius:20px;">
+← Back to Home
+</button>
+
+<div style="margin-top:30px;">
+
+<div class="pill">📖 YOUR READING JOURNEY</div>
+
+<h1 style="color:#08203a;font-size:28px;">
+30-Day Bible Challenge
+</h1>
+
+<p style="color:#777;margin:12px 0;">
+Build a daily habit of reading God's Word.
+</p>
+
+<div style="background:#08203a;color:white;padding:22px;border-radius:20px;margin-top:20px;">
+
+<h2 id="planDay">Day 1 of 30</h2>
+
+<p id="planProgressText">0 of 30 days completed</p>
+
+<div style="height:10px;background:#ffffff40;border-radius:20px;margin-top:15px;">
+<div id="planProgressBar" style="height:10px;width:0%;background:#d9a441;border-radius:20px;"></div>
+</div>
+
+</div>
+
+<div class="content-card" style="display:block;">
+
+<div class="pill">TODAY'S READING</div>
+
+<h2 id="planTitle" style="color:#08203a;">
+Day 1: Walking with God
+</h2>
+
+<h3 id="planReference" style="color:#d9a441;margin:15px 0;">
+Genesis 1:1-5
+</h3>
+
+<p id="planMessage" style="line-height:1.8;">
+Begin your journey by discovering God's power as Creator.
+Read the passage carefully and reflect on God's greatness.
+</p>
+<button onclick="readPlanScripture()"
+style="width:100%;padding:14px;background:#d9a441;color:#08203a;border:0;border-radius:10px;margin-top:15px;font-weight:bold;">
+📖 Read Scripture
+</button>
+<button onclick="completePlanDay()"
+id="planCompleteBtn"
+style="width:100%;padding:15px;background:#08203a;color:white;border:0;border-radius:10px;margin-top:20px;">
+✓ Mark Day as Completed
+</button>
+
+<p id="planStatus" style="margin-top:15px;"></p>
+
+</div>
+
+</div>
+</section>
+  
+  
+  <!-- BIBLE READER PAGE -->
+
+<section id="biblePage" hidden style="padding:20px;">
+
+<h2 style="color:#08203a;margin-bottom:20px;">
+📖 KFGC HOLY BIBLE
+</h2>
+
+<p style="color:#777;margin-bottom:20px;">
+Read • Study • Grow in Christ
+</p>
+
+<!-- SEARCH -->
+
+<input type="search"
+id="verseSearch"
+placeholder="🔍 Search words in this chapter..."
+oninput="searchVerses()"
+style="width:100%;padding:15px;border:1px solid #ddd;border-radius:10px;margin:15px 0;">
+
+<!-- BIBLE SELECTION -->
+
+<div style="display:flex;gap:8px;margin:20px 0;">
+
+<select id="language"
+style="flex:1;min-width:0;padding:12px;">
+<option value="KJV">English KJV</option>
+<option value="lug_bib">Luganda</option>
+</select>
+
+<select id="book"
+style="flex:1;min-width:0;padding:12px;">
+</select>
+
+<select id="chapter"
+style="flex:1;min-width:0;padding:12px;">
+</select>
+
+</div>
+
+<!-- NAVIGATION -->
+
+<div style="display:flex;gap:10px;margin:15px 0;">
+
+<button onclick="changeChapter(-1)"
+style="flex:1;padding:14px;background:#08203a;color:white;border:0;border-radius:9px;">
+← Previous
+</button>
+
+<button onclick="changeChapter(1)"
+style="flex:1;padding:14px;background:#08203a;color:white;border:0;border-radius:9px;">
+Next →
+</button>
+
+</div>
+
+
+<!-- AUDIO BIBLE -->
+
+<div class="content-card" style="display:block;">
+<select id="audioSpeed" onchange="changeSpeed()"
+style="width:100%;padding:12px;margin-top:12px;">
+
+<option value="0.7">Slow</option>
+<option value="1" selected>Normal</option>
+<option value="1.2">Fast</option>
+<option value="1.5">Very Fast</option>
+
+</select>
+<p id="audioStatus">AUDIO READY. Listen to God's Word while following your reading</p>
+<button onclick="playBible()">▶️ Play</button>
+<button onclick="pauseBible()">⏯️  Pause</button>
+  <button onclick="stopBible()">⏹ Stop</button>
+
+
+
+</div>
+
+<!-- SCRIPTURE -->
+
+<div class="content-card" style="display:block;">
+
+<h2 id="heading">Loading Scripture...</h2>
+
+<p id="status">Please wait...</p>
+
+<div id="content"></div>
+
+</div>
+<!-- STUDY NOTES -->
+
+<div class="content-card" style="display:block;">
+
+<h3>📝 My Bible Study Notes</h3>
+
+<textarea id="studyNotes"
+placeholder="Write your Bible study notes..."
+style="width:100%;height:120px;padding:12px;margin:12px 0;border:1px solid #ddd;border-radius:10px;"></textarea>
+
+<button onclick="saveNotes()"
+style="width:100%;padding:13px;background:#08203a;color:white;border:0;border-radius:9px;">
+Save My Notes
+</button>
+
+<p id="noteMessage"></p>
+
+</div>
+</section>
+
+<!-- END BIBLE READER -->
+  <section id="plansPage" hidden>
+
+<div style="padding:20px">
+
+<!-- SAVED BIBLE VERSES -->
+
+<div class="plan-card" style="margin-top:20px">
+
+<h3>⭐ My Saved Bible Verses</h3>
+
+<p>Your favourite scriptures saved from the Bible Reader.</p>
+
+<button onclick="togglePlanBookmarks()" id="planBookmarkBtn">
+View Saved Verses
+</button>
+
+<div id="planBookmarkArea" hidden style="margin-top:15px">
+
+<div id="planSavedVerses"></div>
+
+<button onclick="togglePlanBookmarks()"
+style="background:#777;margin-top:12px">
+Hide Bookmarks
+</button>
+
+</div>
+<!-- MY BIBLE STUDY NOTES -->
+
+<div class="content-card" style="display:block;">
+
+<h3>📝 My Bible Study Notes</h3>
+
+<input
+id="planNoteTitle"
+type="text"
+placeholder="Note Title"
+style="width:100%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:9px;"
+>
+
+<select
+id="planNoteBook"
+style="width:100%;padding:12px;margin:5px 0;border:1px solid #ddd;border-radius:9px;">
+
+<option value="">Select Bible Book</option>
+
+</select>
+
+<div style="display:flex;gap:10px;margin:10px 0;">
+
+<input
+id="planNoteChapter"
+type="number"
+placeholder="Chapter"
+style="width:50%;padding:12px;border:1px solid #ddd;border-radius:9px;"
+>
+
+<input
+id="planNoteVerse"
+type="text"
+placeholder="Verse"
+style="width:50%;padding:12px;border:1px solid #ddd;border-radius:9px;"
+>
+
+</div>
+
+<textarea
+id="planStudyNotes"
+placeholder="Write your Bible study notes..."
+style="width:100%;height:130px;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:10px;">
+</textarea>
+
+<button onclick="savePlanNotes()"
+style="width:100%;padding:13px;background:#08203a;color:white;border:0;border-radius:9px;">
+
++ Save Study Note
+
+</button>
+
+<p id="planNoteMessage"></p>
+
+</div>
+
+<!-- SAVED NOTES -->
+
+<div class="content-card" style="display:block;">
+
+<h3>📚 My Saved Study Notes</h3>
+
+<div id="savedPlanNotes">
+
+</div>
+
+</div>
+  
+</div>
+  
+  
+<h2 style="color:#08203a">Bible Plans</h2>
+
+<p style="color:#777;margin:8px 0 20px">
+Grow spiritually through daily Bible reading and prayer.
+</p>
+
+<div id="plansList">
+<div class="plan-card">
+<h3>🙏 7-Day Prayer Plan</h3>
+<p>Develop a consistent and powerful prayer life.</p>
+<button onclick="startNewPlan('prayer')">Start Plan</button>
+</div>
+
+<div class="plan-card">
+<h3>📖 30-Day Bible Challenge</h3>
+<p>Build a daily habit of reading God's Word.</p>
+<button onclick="startNewPlan('bible30')">Start Plan</button>
+</div>
+
+<div class="plan-card">
+<h3>🌍 90-Day Bible Journey</h3>
+<p>Explore important books and teachings of the Bible.</p>
+<button onclick="startNewPlan('bible90')">Start Plan</button>
+</div>
+
+<div class="plan-card">
+<h3>📚 365-Day Bible Plan</h3>
+<p>Make Bible reading part of your everyday life.</p>
+<button onclick="startNewPlan('bible365')">Start Plan</button>
+</div>
+
+<div class="plan-card">
+<h3>❤️ Marriage & Family</h3>
+<p>Discover biblical principles for stronger families.</p>
+<button onclick="startNewPlan('family')">Start Plan</button>
+</div>
+
+<div class="plan-card">
+<h3>🌱 Faith & Spiritual Growth</h3>
+<p>Strengthen your faith through daily scriptures.</p>
+<button onclick="startNewPlan('growth')">Start Plan</button>
+</div>
+
+<div class="plan-card">
+<h3>🔥 Youth Bible Plan</h3>
+<p>Learn how to live a Christ-centred life as a young person.</p>
+<button onclick="startNewPlan('youth')">Start Plan</button>
+</div>
+
+</div>
+
+</div>
+
+</section>
+  
+  <section id="newPlanPage" hidden>
+
+<div style="padding:20px">
+
+<button onclick="closeNewPlan()" style="border:0;background:none;color:#08203a;font-size:16px">
+← Back to Plans
+</button>
+
+<h2 id="newPlanTitle" style="margin-top:25px;color:#08203a">
+My Bible Plan
+</h2>
+
+<p id="newPlanDescription" style="color:#777;margin:10px 0 20px"></p>
+
+<div class="plan-card">
+
+<h3 id="newPlanDay">Day 1</h3>
+
+<h3 id="newPlanScripture">Today's Scripture</h3>
+
+<p id="newPlanReflection">Your daily reflection will appear here.</p>
+
+<button onclick="completeNewPlanDay()">Complete Day</button>
+
+</div>
+
+<p id="newPlanProgress" style="margin-top:15px;color:#08203a">
+Progress: 0%
+</p>
+
+</div>
+
+</section>
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-item active" onclick="selectTab(this,'Home')"><span class="nav-icon">🏠</span>Home</button>
+    
+    
+    <button class="nav-item" onclick="selectTab(this,'Bible')"><span class="nav-icon">📖</span>Bible</button>
+    <button class="nav-item" onclick="selectTab(this,'Plans')"><span class="nav-icon">📝</span>Plans</button>
+    <button class="nav-item" onclick="selectTab(this,'Discover')"><span class="nav-icon">🔍</span>Discover</button>
+    <button class="nav-item" onclick="selectTab(this,'You')"><span class="nav-icon">Ⓚ</span>You</button>
+  </nav>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+  
+<script>
+  
+let liked=false, likeCount=210000, toastTimer;
+function notify(message){
+  const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2300);
+}
+function toggleLike(){
+  liked=!liked;likeCount+=liked?1:-1;
+  document.getElementById('likeBtn').classList.toggle('active',liked);
+  document.querySelector('#likeBtn .symbol').textContent=liked?'♥':'♡';
+  document.getElementById('likes').textContent=likeCount>=1000?(likeCount/1000).toFixed(0)+'k':likeCount;
+}
+async function shareVerse(){
+  const text=document.getElementById('verseText').textContent+' — '+document.getElementById('reference').textContent;
+  if(navigator.share){try{await navigator.share({title:'Verse of the Day',text});}catch(e){}}
+  else if(navigator.clipboard){try{await navigator.clipboard.writeText(text);notify('Verse copied to clipboard');}catch(e){notify(text);}}
+  else notify(text);
+}
+  
+  const dailyScriptures = [
+{book:"John",slug:"john",id:"JHN",chapter:3,verse:16},
+{book:"Psalms",slug:"psalms",id:"PSA",chapter:23,verse:1},
+{book:"Romans",slug:"romans",id:"ROM",chapter:8,verse:28},
+{book:"Proverbs",slug:"proverbs",id:"PRO",chapter:3,verse:5},
+{book:"Philippians",slug:"philippians",id:"PHP",chapter:4,verse:6},
+{book:"Isaiah",slug:"isaiah",id:"ISA",chapter:41,verse:10},
+{book:"Matthew",slug:"matthew",id:"MAT",chapter:6,verse:33}
+];
+
+async function loadDailyVerse(){
+
+const today = new Date();
+
+const day = Math.floor(
+(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()) -
+Date.UTC(today.getFullYear(),0,1)) / 86400000
+);
+
+const item = dailyScriptures[day % dailyScriptures.length];
+currentDailyScripture = item;
+const language = localStorage.getItem("kfgcLanguage") || "KJV";
+
+const reference = document.getElementById("reference");
+const verseText = document.getElementById("verseText");
+
+reference.textContent = item.book + " " + item.chapter + ":" + item.verse;
+
+verseText.textContent = "Loading scripture...";
+
+try{
+
+let text = "";
+
+if(language === "lug_bib"){
+
+const response = await fetch(
+"https://bible.helloao.org/api/lug_bib/" +
+item.id + "/" + item.chapter + ".json"
+);
+
+if(!response.ok) throw new Error("Luganda Bible unavailable.");
+
+const result = await response.json();
+
+const verse = result.chapter.content.find(v =>
+v.type === "verse" && Number(v.number) === item.verse
+);
+
+if(!verse) throw new Error("Verse not found.");
+
+text = verse.content
+.filter(part => typeof part === "string")
+.join("");
+
+}else{
+
+const response = await fetch(
+"https://api.midvash.com/v1/kjv/" +
+item.slug + "/" + item.chapter
+);
+
+if(!response.ok) throw new Error("KJV Bible unavailable.");
+
+const result = await response.json();
+
+const verses = result.data?.verses || result.verses || [];
+
+const verse = verses.find((v,index) =>
+Number(v.verse || v.number || index+1) === item.verse
+) || verses[item.verse-1];
+
+if(!verse) throw new Error("Verse not found.");
+
+text = typeof verse === "string" ? verse : verse.text;
+
+}
+
+verseText.textContent = text || "Scripture unavailable.";
+
+}catch(error){
+
+console.error("Daily Bible Error:",error);
+
+verseText.textContent = "Error: " + error.message;
+
+}
+
+}
+  let currentDailyScripture = null;
+
+function saveDailyVerse(){
+
+const item = currentDailyScripture;
+
+if(!item){
+notify("Daily scripture is not ready.");
+return;
+}
+
+const text = document.getElementById("verseText").textContent;
+
+if(!text || text.includes("Loading") || text.includes("Error")){
+notify("Scripture is not ready to save.");
+return;
+}
+
+bookmark(
+item.book,
+item.chapter,
+item.verse,
+text
+);
+
+notify("Bible verse saved successfully! ⭐");
+
+}
+  function openPrayer(){
+
+document.getElementById("homePage").hidden = true;
+document.getElementById("biblePage").hidden = true;
+document.getElementById("prayerPage").hidden = false;
+
+window.scrollTo(0,0);
+
+}
+
+function closePrayer(){
+
+document.getElementById("prayerPage").hidden = true;
+document.getElementById("homePage").hidden = false;
+
+window.scrollTo(0,0);
+
+}
+  
+  function openDevotion(){
+
+document.getElementById("homePage").hidden = true;
+document.getElementById("prayerPage").hidden = true;
+document.getElementById("biblePage").hidden = true;
+document.getElementById("devotionPage").hidden = false;
+
+window.scrollTo(0,0);
+
+}
+
+function closeDevotion(){
+
+document.getElementById("devotionPage").hidden = true;
+document.getElementById("homePage").hidden = false;
+
+window.scrollTo(0,0);
+
+}
+
+function markHomeDevotionComplete(){
+
+localStorage.setItem("homeDevotionCompleted", new Date().toDateString());
+
+document.getElementById("homeDevotionStatus").textContent =
+"🎉 Congratulations! Today's devotion is completed.";
+
+document.getElementById("devotionCompleteBtn").textContent =
+"✓ Completed";
+
+}
+  
+  const planReadings = [
+["Knowing God","Genesis 1:1-5","Discover God's power as Creator."],
+["God's Love","John 3:16-21","Reflect on the amazing love of God."],
+["Trust in God","Proverbs 3:5-6","Learn to depend on God's wisdom."],
+["Walking by Faith","Hebrews 11:1-6","Faith means trusting God even when you cannot see."],
+["The Power of Prayer","Matthew 6:5-13","Learn how Jesus taught us to pray."],
+["God's Peace","Philippians 4:4-9","Give your worries to God in prayer."],
+["Forgiveness","Matthew 6:14-15","Choose to forgive others."],
+["Love Others","1 Corinthians 13:1-13","Discover the true meaning of love."],
+["God's Guidance","Psalm 23:1-6","Allow God to lead your life."],
+["Be Strong","Joshua 1:1-9","Be courageous because God is with you."],
+["The Word of God","Psalm 119:9-16","Make God's Word part of your daily life."],
+["Serving Others","Mark 10:42-45","Follow Jesus' example of serving."],
+["A Grateful Heart","1 Thessalonians 5:16-18","Develop a lifestyle of thanksgiving."],
+["Overcoming Fear","Isaiah 41:8-13","Remember that God strengthens you."],
+["The Good Shepherd","John 10:1-18","Jesus cares for His people."],
+["Living in Hope","Romans 8:18-28","Trust God's purpose for your future."],
+["The Fruit of the Spirit","Galatians 5:16-26","Allow the Holy Spirit to shape your character."],
+["Being Humble","Philippians 2:1-11","Follow the humility of Jesus."],
+["God's Protection","Psalm 91:1-16","Find confidence in God's protection."],
+["A New Beginning","2 Corinthians 5:17-21","Celebrate your new life in Christ."],
+["Seek God's Kingdom","Matthew 6:25-34","Put God's kingdom first."],
+["The Power of Praise","Psalm 100:1-5","Praise God with a joyful heart."],
+["Walking in Wisdom","James 1:2-8","Ask God for wisdom in difficult times."],
+["The Great Commission","Matthew 28:16-20","Share the good news of Jesus."],
+["Standing Firm","Ephesians 6:10-18","Put on the full armour of God."],
+["God's Grace","Ephesians 2:1-10","Remember that salvation is God's gift."],
+["Be Patient","James 5:7-11","Learn to wait patiently on God."],
+["Living in Unity","Ephesians 4:1-6","Promote peace and unity with others."],
+["Abiding in Christ","John 15:1-11","Remain connected to Jesus every day."],
+["A Life of Dedication","Romans 12:1-12","Commit your whole life to serving God."]
+];
+  function displayPlanReading(){
+
+const completed = Number(
+localStorage.getItem("planCompletedDays") || 0
+);
+
+const day = Math.min(completed,29);
+const reading = planReadings[day];
+
+document.getElementById("planDay").textContent =
+"Day " + (day + 1) + " of 30";
+
+document.getElementById("planTitle").textContent =
+"Day " + (day + 1) + ": " + reading[0];
+
+document.getElementById("planReference").textContent =
+reading[1];
+
+document.getElementById("planMessage").textContent =
+reading[2];
+
+document.getElementById("planProgressText").textContent =
+completed + " of 30 days completed";
+
+document.getElementById("planProgressBar").style.width =
+(completed / 30 * 100) + "%";
+
+if(completed >= 30){
+
+document.getElementById("planTitle").textContent =
+"Challenge Completed!";
+
+document.getElementById("planReference").textContent =
+"Congratulations!";
+
+document.getElementById("planMessage").textContent =
+"You have completed all 30 days of Bible reading.";
+
+document.getElementById("planCompleteBtn").hidden = true;
+
+}else{
+
+document.getElementById("planCompleteBtn").hidden = false;
+
+}
+
+}
+  function openPlan(){
+
+document.getElementById("homePage").hidden = true;
+document.getElementById("prayerPage").hidden = true;
+document.getElementById("devotionPage").hidden = true;
+document.getElementById("biblePage").hidden = true;
+document.getElementById("planPage").hidden = false;
+
+displayPlanReading();
+
+window.scrollTo(0,0);
+
+}
+
+function closePlan(){
+
+document.getElementById("planPage").hidden = true;
+document.getElementById("homePage").hidden = false;
+
+window.scrollTo(0,0);
+
+}
+
+function completePlanDay(){
+
+let completed = Number(
+localStorage.getItem("planCompletedDays") || 0
+);
+
+if(completed >= 30) return;
+
+completed++;
+
+localStorage.setItem("planCompletedDays",completed);
+
+if(completed >= 30){
+
+document.getElementById("planStatus").textContent =
+"🎉 Congratulations! You completed the 30-Day Bible Challenge! A new journey begins shortly.";
+
+document.getElementById("planCompleteBtn").hidden = true;
+
+setTimeout(()=>{
+
+localStorage.setItem("planCompletedDays",0);
+
+displayPlanReading();
+
+document.getElementById("planStatus").textContent =
+"🌟 Welcome to a new 30-Day Bible Challenge!";
+
+},4000);
+
+}else{
+
+displayPlanReading();
+
+document.getElementById("planStatus").textContent =
+"🎉 Day completed! Your next reading is ready.";
+
+}
+
+}
+  
+function selectTab(button,name){
+
+const home = document.getElementById("homePage");
+const bible = document.getElementById("biblePage");
+const plans = document.getElementById("plansPage");
+  
+if(name === "You"){
+window.location.href = "profile.html";
+return;
+}
+
+if(name === "Discover"){
+notify("Discover page is coming soon");
+return;
+}
+
+home.hidden = name !== "Home";
+bible.hidden = name !== "Bible";
+plans.hidden = name !== "Plans";
+  
+document.querySelectorAll(".nav-item").forEach(item=>{
+item.classList.remove("active");
+});
+
+button.classList.add("active");
+
+if(name === "Bible"){
+if(!window.bibleInitialized){
+window.bibleInitialized = true;
+initializeBible();
+}
+}
+
+window.scrollTo(0,0);
+
+}
+  
+  function initializeBible(){
+
+if(typeof loadBible === "function"){
+loadBible();
+}
+
+}
+  // Load the daily Bible verse
+loadDailyVerse();
+
+  function readPlanScripture(){
+
+  const reference = document.getElementById("planReference").textContent;
+
+  const match = reference.match(/^(.+?)\s+(\d+):/);
+
+  if(!match){
+    notify("Unable to read scripture reference.");
+    return;
+  }
+
+  const book = match[1];
+  const chapter = Number(match[2]);
+
+  document.getElementById("homePage").hidden = true;
+  document.getElementById("planPage").hidden = true;
+  document.getElementById("biblePage").hidden = false;
+
+  bookSelect.value = book;
+
+  loadChapters(chapter);
+
+  window.scrollTo(0,0);
+}
+  const spiritualPlans = {
+
+prayer:{
+title:"7-Day Prayer Plan",
+description:"Build a stronger and more consistent prayer life.",
+days:7,
+readings:[
+["Matthew 6:9-13","Learn how Jesus taught us to pray."],
+["Philippians 4:6-7","Bring your worries to God through prayer."],
+["1 Thessalonians 5:17","Develop a habit of continuous prayer."],
+["Jeremiah 33:3","Call upon God and trust His promises."],
+["Psalm 145:18","Draw near to God with a sincere heart."],
+["Mark 11:24","Pray with faith and confidence."],
+["James 5:16","Discover the power of prayer."]
+]
+},
+
+bible30:{
+title:"30-Day Bible Challenge",
+description:"Build a daily habit of studying God's Word.",
+days:30,
+readings:[
+["John 1:1-14","Discover who Jesus is."],
+["Psalm 23","Trust God as your shepherd."],
+["Romans 8:1-17","Learn about life in the Spirit."],
+["Matthew 5:1-16","Understand the blessings of God's kingdom."],
+["Proverbs 3:1-12","Trust the Lord with all your heart."],
+["Ephesians 6:10-18","Learn about the armour of God."],
+["Philippians 4:4-9","Discover the peace of God."]
+]
+},
+
+bible90:{
+title:"90-Day Bible Journey",
+description:"Explore important books and teachings of Scripture.",
+days:90,
+readings:[
+["Genesis 1:1-31","Discover God's creation."],
+["Exodus 3:1-15","Learn about God's calling."],
+["Psalm 1","Choose the way of righteousness."],
+["John 3:1-21","Understand the new birth."],
+["Acts 2:1-21","Discover the coming of the Holy Spirit."],
+["Romans 12:1-21","Learn how to live for God."],
+["Revelation 21:1-7","Look forward to God's promises."]
+]
+},
+
+bible365:{
+title:"365-Day Bible Plan",
+description:"Make God's Word part of your everyday life.",
+days:365,
+readings:[
+["Genesis 1:1-31","Begin with the story of creation."],
+["Psalm 19","Discover the glory of God."],
+["Matthew 1:1-17","Explore the family line of Jesus."],
+["Luke 1:1-25","Discover the beginning of the Gospel."],
+["John 1:1-18","Learn about the Word of God."],
+["Romans 1:1-17","Understand the power of the Gospel."],
+["Psalm 91","Find comfort in God's protection."]
+]
+},
+
+family:{
+title:"Marriage & Family",
+description:"Discover biblical principles for stronger families.",
+days:7,
+readings:[
+["Genesis 2:18-25","God's design for marriage."],
+["Ephesians 5:21-33","Love and respect in marriage."],
+["Proverbs 22:6","Raising children in God's ways."],
+["Colossians 3:12-21","Building a loving home."],
+["Joshua 24:15","Serving God together as a family."],
+["1 Corinthians 13:1-13","The importance of love."],
+["Psalm 127:1-5","Allow God to build your family."]
+]
+},
+
+growth:{
+title:"Faith & Spiritual Growth",
+description:"Strengthen your relationship with God.",
+days:7,
+readings:[
+["Hebrews 11:1-6","Understanding faith."],
+["Galatians 5:16-26","Walking in the Spirit."],
+["2 Peter 1:5-11","Growing in Christian character."],
+["James 1:2-8","Growing through challenges."],
+["John 15:1-11","Abiding in Christ."],
+["Romans 10:17","Growing through God's Word."],
+["Colossians 2:6-10","Becoming rooted in Christ."]
+]
+},
+
+youth:{
+title:"Youth Bible Plan",
+description:"Learn to live a Christ-centred life as a young person.",
+days:7,
+readings:[
+["1 Timothy 4:12","Be an example to other believers."],
+["Ecclesiastes 12:1","Remember your Creator."],
+["Psalm 119:9-16","Keep your life pure through God's Word."],
+["Daniel 1:8-20","Stand firm in your convictions."],
+["1 Corinthians 10:13","Overcome temptation."],
+["Matthew 5:13-16","Be the light of the world."],
+["Jeremiah 29:11","Trust God's plans for your future."]
+]
+
+}
+
+};
+
+let currentNewPlan = "";
+
+function startNewPlan(id){
+
+const plan = spiritualPlans[id];
+
+if(!plan) return;
+
+currentNewPlan = id;
+
+const progress = Number(localStorage.getItem("planProgress_"+id) || 0);
+
+document.getElementById("plansPage").hidden = true;
+document.getElementById("newPlanPage").hidden = false;
+
+document.getElementById("newPlanTitle").textContent = plan.title;
+document.getElementById("newPlanDescription").textContent = plan.description;
+
+showNewPlanDay();
+
+window.scrollTo(0,0);
+
+}
+
+function showNewPlanDay(){
+
+const plan = spiritualPlans[currentNewPlan];
+
+const progress = Number(localStorage.getItem("planProgress_"+currentNewPlan) || 0);
+
+if(progress >= plan.days){
+document.getElementById("newPlanDay").textContent = "Plan Completed!";
+document.getElementById("newPlanScripture").textContent = "Congratulations!";
+document.getElementById("newPlanReflection").textContent = "You have completed this spiritual journey.";
+document.getElementById("newPlanProgress").textContent = "Progress: 100%";
+return;
+}
+
+const reading = plan.readings[progress % plan.readings.length];
+
+document.getElementById("newPlanDay").textContent = "Day " + (progress+1) + " of " + plan.days;
+
+document.getElementById("newPlanScripture").textContent = reading[0];
+
+document.getElementById("newPlanReflection").textContent = reading[1];
+
+document.getElementById("newPlanProgress").textContent =
+"Progress: " + Math.round(progress / plan.days * 100) + "%";
+
+}
+
+function completeNewPlanDay(){
+
+const plan = spiritualPlans[currentNewPlan];
+
+let progress = Number(localStorage.getItem("planProgress_"+currentNewPlan) || 0);
+
+if(progress >= plan.days) return;
+
+progress++;
+
+localStorage.setItem("planProgress_"+currentNewPlan,progress);
+
+showNewPlanDay();
+
+notify("Day completed! Well done.");
+
+}
+
+function closeNewPlan(){
+
+document.getElementById("newPlanPage").hidden = true;
+document.getElementById("plansPage").hidden = false;
+
+window.scrollTo(0,0);
+
+}
+  
+  function togglePlanBookmarks(){
+
+const area = document.getElementById("planBookmarkArea");
+const button = document.getElementById("planBookmarkBtn");
+
+area.hidden = !area.hidden;
+
+if(area.hidden){
+
+button.textContent = "View Saved Verses";
+
+}else{
+
+button.textContent = "Hide Saved Verses";
+
+displayBookmarks("planSavedVerses");
+
+}
+
+}
+  // KFGC BIBLE STUDY NOTES
+
+const planBibleBooks = [
+"Genesis","Exodus","Leviticus","Numbers","Deuteronomy",
+"Joshua","Judges","Ruth","1 Samuel","2 Samuel",
+"1 Kings","2 Kings","1 Chronicles","2 Chronicles",
+"Ezra","Nehemiah","Esther","Job","Psalms","Proverbs",
+"Ecclesiastes","Song of Solomon","Isaiah","Jeremiah",
+"Lamentations","Ezekiel","Daniel","Hosea","Joel",
+"Amos","Obadiah","Jonah","Micah","Nahum","Habakkuk",
+"Zephaniah","Haggai","Zechariah","Malachi",
+"Matthew","Mark","Luke","John","Acts","Romans",
+"1 Corinthians","2 Corinthians","Galatians","Ephesians",
+"Philippians","Colossians","1 Thessalonians",
+"2 Thessalonians","1 Timothy","2 Timothy","Titus",
+"Philemon","Hebrews","James","1 Peter","2 Peter",
+"1 John","2 John","3 John","Jude","Revelation"
+];
+
+const planBookSelect = document.getElementById("planNoteBook");
+
+planBibleBooks.forEach(book => {
+
+let option = document.createElement("option");
+
+option.value = book;
+option.textContent = book;
+
+planBookSelect.appendChild(option);
+
+});
+
+
+// SAVE NOTES
+
+function savePlanNotes(){
+
+const title = document.getElementById("planNoteTitle").value.trim();
+const book = document.getElementById("planNoteBook").value;
+const chapter = document.getElementById("planNoteChapter").value;
+const verse = document.getElementById("planNoteVerse").value.trim();
+const notes = document.getElementById("planStudyNotes").value.trim();
+
+if(!title || !book || !chapter || !notes){
+
+alert("Please complete the title, book, chapter and study notes.");
+
+return;
+
+}
+
+let saved = JSON.parse(
+localStorage.getItem("kfgc_plan_study_notes") || "[]"
+);
+// CHECK IF EDITING AN EXISTING NOTE
+
+if(window.editingPlanNoteId){
+
+let index = saved.findIndex(
+n => n.id === window.editingPlanNoteId
+);
+
+if(index !== -1){
+
+saved[index].title = title;
+saved[index].book = book;
+saved[index].chapter = chapter;
+saved[index].verse = verse;
+saved[index].notes = notes;
+
+localStorage.setItem(
+"kfgc_plan_study_notes",
+JSON.stringify(saved)
+);
+
+window.editingPlanNoteId = null;
+
+document.getElementById("planNoteMessage").textContent =
+"✅ Study note updated successfully!";
+
+document.getElementById("planNoteTitle").value = "";
+document.getElementById("planNoteBook").value = "";
+document.getElementById("planNoteChapter").value = "";
+document.getElementById("planNoteVerse").value = "";
+document.getElementById("planStudyNotes").value = "";
+
+displayPlanNotes();
+
+return;
+
+}
+
+}
+saved.unshift({
+
+id: Date.now(),
+
+title: title,
+
+book: book,
+
+chapter: chapter,
+
+verse: verse,
+
+notes: notes,
+
+date: new Date().toLocaleDateString()
+
+});
+
+localStorage.setItem(
+"kfgc_plan_study_notes",
+JSON.stringify(saved)
+);
+
+document.getElementById("planNoteTitle").value = "";
+document.getElementById("planNoteBook").value = "";
+document.getElementById("planNoteChapter").value = "";
+document.getElementById("planNoteVerse").value = "";
+document.getElementById("planStudyNotes").value = "";
+
+document.getElementById("planNoteMessage").textContent =
+"✅ Study note saved successfully!";
+
+displayPlanNotes();
+
+}
+
+
+// DISPLAY SAVED BIBLE STUDY NOTES
+
+function displayPlanNotes(){
+
+const saved = JSON.parse(
+localStorage.getItem("kfgc_plan_study_notes") || "[]"
+);
+
+const area = document.getElementById("savedPlanNotes");
+
+if(!area) return;
+
+area.innerHTML = "";
+
+if(saved.length === 0){
+
+area.textContent = "No study notes saved yet.";
+
+return;
+
+}
+
+saved.forEach(note => {
+
+const item = document.createElement("div");
+
+item.style.cssText = `
+background:#f5f7fa;
+padding:15px;
+margin:12px 0;
+border-radius:12px;
+border-left:4px solid #d9a441;
+`;
+
+const heading = document.createElement("h4");
+heading.textContent = note.title;
+
+const reference = document.createElement("p");
+
+reference.textContent =
+note.book + " " + note.chapter +
+(note.verse ? ":" + note.verse : "");
+
+const date = document.createElement("small");
+date.textContent = "Saved: " + note.date;
+
+const content = document.createElement("p");
+
+content.textContent = note.notes;
+
+content.style.cssText = `
+margin-top:12px;
+white-space:pre-wrap;
+`;
+
+
+// VIEW BUTTON
+
+const viewBtn = document.createElement("button");
+
+viewBtn.textContent = "👁 View";
+
+viewBtn.onclick = function(){
+
+alert(
+note.title + "\n\n" +
+reference.textContent + "\n\n" +
+note.notes
+);
+
+};
+
+
+// EDIT BUTTON
+
+const editBtn = document.createElement("button");
+
+editBtn.textContent = "✏️ Edit";
+
+editBtn.onclick = function(){
+
+window.editingPlanNoteId = note.id;
+
+document.getElementById("planNoteTitle").value = note.title;
+
+document.getElementById("planNoteBook").value = note.book;
+
+document.getElementById("planNoteChapter").value = note.chapter;
+
+document.getElementById("planNoteVerse").value = note.verse || "";
+
+document.getElementById("planStudyNotes").value = note.notes;
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+};
+
+
+// DELETE BUTTON
+
+const deleteBtn = document.createElement("button");
+
+deleteBtn.textContent = "🗑 Delete";
+
+deleteBtn.onclick = function(){
+
+if(confirm("Are you sure you want to delete this note?")){
+
+const updated = saved.filter(
+n => n.id !== note.id
+);
+
+localStorage.setItem(
+"kfgc_plan_study_notes",
+JSON.stringify(updated)
+);
+
+displayPlanNotes();
+
+}
+
+};
+
+
+// BUTTON STYLING
+
+[viewBtn, editBtn, deleteBtn].forEach(btn => {
+
+btn.style.cssText = `
+padding:10px 13px;
+margin:10px 5px 0 0;
+border:0;
+border-radius:7px;
+background:#08203a;
+color:white;
+cursor:pointer;
+`;
+
+});
+
+deleteBtn.style.background = "#e53935";
+
+editBtn.style.background = "#d9a441";
+editBtn.style.color = "#08203a";
+
+
+item.append(
+heading,
+reference,
+date,
+content,
+viewBtn,
+editBtn,
+deleteBtn
+);
+
+area.appendChild(item);
+
+});
+
+}
+  
+
+
+// LOAD SAVED NOTES
+
+document.addEventListener("DOMContentLoaded", function(){
+
+displayPlanNotes();
+
+});
+  // KFGC DYNAMIC TIME GREETING
+
+function updateGreeting(){
+
+const hour = new Date().getHours();
+
+let greeting;
+
+if(hour >= 5 && hour < 12){
+
+greeting = "Good Morning";
+
+}else if(hour >= 12 && hour < 17){
+
+greeting = "Good Afternoon";
+
+}else if(hour >= 17 && hour < 21){
+
+greeting = "Good Evening";
+
+}else{
+
+greeting = "Good Night";
+
+}
+
+document.getElementById("greetingText").textContent =
+greeting + ",KFGC ESTEEMED MEMBER";
+
+}
+
+updateGreeting();
+
+// Update automatically every minute
+
+setInterval(updateGreeting, 60000);
+  </script>
+  <script src="bible-reader.js"></script>
+</body>
+</html>
