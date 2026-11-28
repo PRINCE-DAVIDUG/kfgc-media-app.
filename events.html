@@ -632,7 +632,289 @@ grid-template-columns:1fr;
 }
 
 }
+/* =====================================
+   KFGC EVENTS — DARK THEME
+===================================== */
 
+body.dark{
+  --navy:#07182b;
+  --navy2:#102b49;
+  --gold:#e5b52e;
+  --light:#081522;
+  --white:#13263a;
+  --text:#e5edf7;
+  --muted:#a6b5c8;
+  --border:#294058;
+  --shadow:0 8px 30px rgba(0,0,0,.25);
+
+  background:var(--light);
+  color:var(--text);
+}
+
+/* HEADER */
+
+body.dark .header{
+  background:#030e1c;
+  box-shadow:0 3px 15px rgba(0,0,0,.4);
+}
+
+/* HERO */
+
+body.dark .hero{
+  background:
+  linear-gradient(rgba(2,12,25,.94),rgba(5,20,43,.96)),
+  url('kfgc.jpg') center/cover;
+}
+
+/* SECTION HEADINGS */
+
+body.dark .section-title h2{
+  color:#f1c75e;
+}
+
+body.dark .section-title p{
+  color:var(--muted);
+}
+
+/* FEATURED EVENT */
+
+body.dark .featured{
+  background:linear-gradient(120deg,#06172a,#102e50);
+  border:1px solid #294058;
+}
+
+body.dark .featured p{
+  color:#c4d1e0;
+}
+
+/* SEARCH AND FILTER */
+
+body.dark .search-filter{
+  background:#13263a;
+  border:1px solid var(--border);
+}
+
+body.dark .search-filter input,
+body.dark .search-filter select{
+  background:#091a2c;
+  color:#e5edf7;
+  border:1px solid #344b63;
+}
+
+body.dark .search-filter input::placeholder{
+  color:#93a4b8;
+}
+
+body.dark .search-filter select option{
+  background:#13263a;
+  color:#fff;
+}
+
+body.dark .sort-btn{
+  background:#d9a441;
+  color:#071b33;
+}
+
+/* CALENDAR */
+
+body.dark #calendar{
+  background:#13263a;
+  border:1px solid var(--border);
+  color:#e5edf7;
+}
+
+body.dark .fc{
+  color:#e5edf7;
+}
+
+body.dark .fc .fc-toolbar-title{
+  color:#f1c75e;
+}
+
+body.dark .fc .fc-col-header-cell-cushion,
+body.dark .fc .fc-daygrid-day-number{
+  color:#dce6f2;
+}
+
+body.dark .fc .fc-daygrid-day,
+body.dark .fc .fc-scrollgrid,
+body.dark .fc td,
+body.dark .fc th{
+  border-color:#344b63;
+}
+
+body.dark .fc .fc-daygrid-day-frame{
+  background:#13263a;
+}
+
+body.dark .fc .fc-day-today{
+  background:rgba(217,164,65,.15)!important;
+}
+
+body.dark .fc .fc-button{
+  background:#d9a441!important;
+  color:#071b33!important;
+}
+
+body.dark .fc .fc-button-primary:disabled{
+  background:#52647a!important;
+  color:#fff!important;
+}
+
+/* EVENT CARDS */
+
+body.dark .event-card{
+  background:#13263a;
+  border:1px solid var(--border);
+  box-shadow:0 8px 25px rgba(0,0,0,.2);
+}
+
+body.dark .event-card h3{
+  color:#f1c75e;
+}
+
+body.dark .event-card p{
+  color:#b5c3d4;
+}
+
+/* EVENT CATEGORY TAGS */
+
+body.dark .tag{
+  background:#263d59;
+  color:#c5d8ff;
+}
+
+body.dark .tag.Worship{
+  background:#16432f;
+  color:#8de0ae;
+}
+
+body.dark .tag.Youth{
+  background:#513716;
+  color:#ffd18a;
+}
+
+body.dark .tag.Conference{
+  background:#3d2859;
+  color:#d9baff;
+}
+
+body.dark .tag.Evangelism{
+  background:#16404d;
+  color:#9be2f5;
+}
+
+body.dark .tag.Special{
+  background:#512d20;
+  color:#ffc09e;
+}
+
+/* REGISTRATION LIST */
+
+body.dark .registration-list{
+  background:#13263a;
+  border:1px solid var(--border);
+}
+
+body.dark .registration-item{
+  border-bottom:1px solid #344b63;
+  color:#dce6f2;
+}
+
+/* MODALS */
+
+body.dark .modal-content{
+  background:#13263a;
+  color:#e5edf7;
+  border:1px solid #344b63;
+}
+
+body.dark .modal-content h2{
+  color:#f1c75e;
+}
+
+body.dark .close-modal{
+  color:#f1c75e;
+}
+
+body.dark .modal input,
+body.dark .modal textarea{
+  background:#091a2c;
+  color:#fff;
+  border:1px solid #344b63;
+}
+
+body.dark .modal input::placeholder,
+body.dark .modal textarea::placeholder{
+  color:#93a4b8;
+}
+
+/* EMPTY STATES */
+
+body.dark .empty-state{
+  background:#13263a;
+  color:#a6b5c8;
+  border:1px solid var(--border);
+}
+
+/* GALLERY */
+
+body.dark .gallery-item{
+  background:#13263a;
+  border:1px solid var(--border);
+}
+
+/* FOOTER */
+
+body.dark .footer{
+  background:#020b14;
+  border-top:3px solid var(--gold);
+}
+
+/* BUTTONS */
+
+body.dark .btn-gold{
+  background:#e5b52e;
+  color:#071b33;
+}
+
+body.dark .btn-outline{
+  border-color:#e5b52e;
+  color:#e5b52e;
+}
+
+body.dark .btn-outline:hover{
+  background:#e5b52e;
+  color:#071b33;
+}
+
+/* DISABLED BUTTONS */
+
+body.dark button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+/* SMOOTH THEME TRANSITIONS */
+
+body,
+.header,
+.search-filter,
+.search-filter input,
+.search-filter select,
+#calendar,
+.event-card,
+.registration-list,
+.registration-item,
+.modal-content,
+.modal input,
+.modal textarea,
+.empty-state,
+.footer{
+  transition:background-color .3s ease,
+             color .3s ease,
+             border-color .3s ease;
+   }
 </style>
 </head>
 
