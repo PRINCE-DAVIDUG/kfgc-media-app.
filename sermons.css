@@ -1,189 +1,284 @@
-/* =========================================
-   KFGC MEDIA APP - SERMONS PAGE
-   NAVY BLUE & GOLD THEME
-========================================= */
+/* ==========================================
+   KFGC MEDIA APP
+   STANDALONE SERMONS PAGE STYLESHEET
+   NAVY BLUE & GOLD DESIGN
+========================================== */
 
-/* THEME VARIABLES */
-body {
-    --sermon-bg: #f4f6fa;
-    --sermon-card: #ffffff;
-    --sermon-text: #172337;
-    --sermon-muted: #718096;
-    --sermon-border: #e2e8f0;
-    --sermon-primary: #08203a;
-    --sermon-secondary: #0d3155;
-    --sermon-gold: #d9a441;
-    --sermon-input: #ffffff;
-    --sermon-shadow: 0 5px 20px rgba(0,0,0,0.07);
+/* ==========================================
+   1. THEME VARIABLES
+========================================== */
 
-    background: var(--sermon-bg);
-    color: var(--sermon-text);
-    font-family: 'Segoe UI', Arial, sans-serif;
-    margin: 0;
-    transition: background .3s ease, color .3s ease;
+:root {
+    --primary: #08203a;
+    --primary-light: #10385e;
+    --gold: #d9a441;
+    --gold-light: #f1c76e;
+
+    --background: #f4f6fa;
+    --surface: #ffffff;
+    --surface-secondary: #edf1f6;
+
+    --text: #172337;
+    --muted: #718096;
+
+    --border: #e1e7ef;
+    --shadow: 0 6px 24px rgba(0,0,0,0.07);
+
+    --radius: 16px;
+    --transition: 0.3s ease;
+}
+
+/* LIGHT THEME */
+
+body.light {
+    --background: #f4f6fa;
+    --surface: #ffffff;
+    --surface-secondary: #edf1f6;
+    --text: #172337;
+    --muted: #718096;
+    --border: #e1e7ef;
+    --shadow: 0 6px 24px rgba(0,0,0,0.07);
 }
 
 /* DARK THEME */
+
 body.dark {
-    --sermon-bg: #081522;
-    --sermon-card: #102438;
-    --sermon-text: #f1f5f9;
-    --sermon-muted: #a6b4c4;
-    --sermon-border: #263c50;
-    --sermon-primary: #0d2943;
-    --sermon-secondary: #173c5c;
-    --sermon-gold: #e5b653;
-    --sermon-input: #142c40;
-    --sermon-shadow: 0 5px 20px rgba(0,0,0,0.25);
+    --background: #081522;
+    --surface: #102438;
+    --surface-secondary: #183247;
+    --text: #f1f5f9;
+    --muted: #a6b4c4;
+    --border: #294155;
+    --shadow: 0 6px 24px rgba(0,0,0,0.25);
 }
 
 /* NAVY THEME */
+
 body.navy {
-    --sermon-bg: #07182b;
-    --sermon-card: #102b46;
-    --sermon-text: #ffffff;
-    --sermon-muted: #b6c5d5;
-    --sermon-border: #294660;
-    --sermon-primary: #0b2540;
-    --sermon-secondary: #173d60;
-    --sermon-gold: #e5b653;
-    --sermon-input: #17334e;
-    --sermon-shadow: 0 5px 20px rgba(0,0,0,0.25);
+    --background: #07182b;
+    --surface: #102b46;
+    --surface-secondary: #173a59;
+    --text: #ffffff;
+    --muted: #b6c5d5;
+    --border: #294660;
+    --shadow: 0 6px 24px rgba(0,0,0,0.25);
 }
 
+/* ==========================================
+   2. GLOBAL RESET
+========================================== */
+
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
     overflow-x: hidden;
+    transition: background var(--transition),
+                color var(--transition);
 }
 
 a {
     text-decoration: none;
 }
 
-/* =========================================
-   HEADER
-========================================= */
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ==========================================
+   3. HEADER
+========================================== */
 
 .header {
     width: 100%;
-    min-height: 75px;
-    padding: 12px 5%;
+    height: 75px;
+    padding: 0 5%;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: var(--sermon-primary);
-    border-bottom: 3px solid var(--sermon-gold);
-    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
-    position: relative;
-    z-index: 10;
-}
 
-.header .logo img {
-    width: 55px;
-    height: 55px;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 2px solid var(--sermon-gold);
+    background: var(--primary);
+    border-bottom: 3px solid var(--gold);
+
+    box-shadow: 0 3px 15px rgba(0,0,0,0.15);
+
+    position: relative;
+    z-index: 100;
 }
 
 .back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 9px 18px;
+
     color: #ffffff;
-    font-size: 15px;
-    font-weight: 600;
-    padding: 10px 16px;
     border: 1px solid rgba(255,255,255,0.3);
-    border-radius: 25px;
-    transition: .3s;
+    border-radius: 30px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: var(--transition);
 }
 
 .back-button:hover {
-    background: var(--sermon-gold);
-    color: #08203a;
+    background: var(--gold);
+    color: var(--primary);
 }
 
-/* =========================================
-   SLIDER SECTION
-========================================= */
+.header .logo {
+    display: flex;
+    align-items: center;
+}
+
+.header .logo img {
+    width: 52px;
+    height: 52px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+}
+
+/* ==========================================
+   4. MAIN SLIDER CONTAINER
+========================================== */
 
 .slider-container {
     width: 100%;
-    max-width: 1100px;
+    max-width: 1150px;
+
     margin: 35px auto;
-    padding: 0 18px;
+    padding: 0 20px;
+
     display: flex;
     flex-direction: column;
     gap: 25px;
 }
 
-/* Hide the accidental extra heading
-   directly inside the slider */
+/* Remove accidental standalone heading */
+
 .slider-container > h1 {
     display: none;
 }
 
+/* ==========================================
+   5. SLIDE SECTIONS
+========================================== */
+
 .slide {
     width: 100%;
-    background: var(--sermon-card);
-    color: var(--sermon-text);
+
     padding: 35px 25px;
-    border-radius: 18px;
-    box-shadow: var(--sermon-shadow);
-    border: 1px solid var(--sermon-border);
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
     text-align: center;
+
     overflow: hidden;
+
+    transition: var(--transition);
 }
 
 .slide h1 {
     font-size: clamp(23px, 4vw, 34px);
     font-weight: 800;
-    color: var(--sermon-primary);
-    margin: 10px 0;
-}
 
-body.dark .slide h1,
-body.navy .slide h1 {
-    color: var(--sermon-gold);
+    color: var(--gold);
+
+    line-height: 1.3;
+
+    margin-bottom: 15px;
 }
 
 .slide p {
-    max-width: 700px;
-    margin: 15px auto;
-    line-height: 1.8;
+    max-width: 750px;
+
+    margin: 12px auto;
+
+    color: var(--muted);
+
     font-size: 15px;
-    color: var(--sermon-muted);
+    line-height: 1.8;
 }
 
-/* BUTTONS */
+/* ==========================================
+   6. BUTTONS
+========================================== */
 
 .btn {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 27px;
     margin: 12px 0;
-    padding: 12px 25px;
-    background: var(--sermon-primary);
+
+    background: var(--primary);
     color: #ffffff;
+
+    border: 2px solid var(--gold);
     border-radius: 30px;
+
     font-size: 14px;
     font-weight: 700;
-    transition: .3s;
+
+    cursor: pointer;
+
+    transition: var(--transition);
 }
 
 .btn:hover {
-    background: var(--sermon-gold);
-    color: #08203a;
-    transform: translateY(-2px);
+    background: var(--gold);
+    color: var(--primary);
+
+    transform: translateY(-3px);
 }
 
-/* HIDDEN CONTENT */
+/* ==========================================
+   7. MORE DETAILS CONTENT
+========================================== */
 
 .hidden-content {
     display: none;
-    padding: 12px;
-    margin: 12px auto;
-    max-width: 700px;
-    background: var(--sermon-bg);
+
+    max-width: 750px;
+
+    margin: 15px auto;
+    padding: 18px;
+
+    background: var(--surface-secondary);
+
+    border-left: 4px solid var(--gold);
     border-radius: 10px;
 }
 
@@ -191,208 +286,275 @@ body.navy .slide h1 {
     display: block;
 }
 
-/* =========================================
-   YOUTUBE PLAYER
-========================================= */
+/* ==========================================
+   8. YOUTUBE VIDEO PLAYER
+========================================== */
 
 .youtube-container {
     width: 100%;
-    max-width: 850px;
-    margin: 25px auto;
-    background: #000;
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: var(--sermon-shadow);
-    border: 3px solid var(--sermon-gold);
+    max-width: 900px;
+
     aspect-ratio: 16 / 9;
+
+    margin: 30px auto;
+
+    background: #000000;
+
+    border: 3px solid var(--gold);
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow: var(--shadow);
 }
 
 .youtube-container iframe {
     width: 100%;
     height: 100%;
+
     display: block;
+
     border: none;
 }
 
-/* =========================================
-   SERMON SEARCH & FILTERS
-========================================= */
+/* ==========================================
+   9. SEARCH AND CATEGORY FILTER
+========================================== */
 
 .sermon-controls {
-    max-width: 850px;
+    width: 100%;
+    max-width: 900px;
+
     margin: 25px auto;
+
     display: flex;
+    align-items: center;
     gap: 12px;
-    flex-wrap: wrap;
 }
 
 .sermon-controls input,
 .sermon-controls select {
     flex: 1;
-    min-width: 180px;
-    padding: 14px 15px;
+
+    min-width: 0;
+
+    padding: 14px 16px;
+
+    background: var(--surface-secondary);
+    color: var(--text);
+
+    border: 1px solid var(--border);
     border-radius: 10px;
-    border: 1px solid var(--sermon-border);
-    background: var(--sermon-input);
-    color: var(--sermon-text);
-    font-size: 14px;
+
     outline: none;
-    transition: .3s;
+
+    font-size: 14px;
+
+    transition: var(--transition);
+}
+
+.sermon-controls input::placeholder {
+    color: var(--muted);
 }
 
 .sermon-controls input:focus,
 .sermon-controls select:focus {
-    border-color: var(--sermon-gold);
+    border-color: var(--gold);
+
     box-shadow: 0 0 0 3px rgba(217,164,65,0.15);
 }
 
-.sermon-controls input::placeholder {
-    color: var(--sermon-muted);
+.sermon-controls select option {
+    background: var(--surface);
+    color: var(--text);
 }
 
-/* =========================================
-   SERMON LIST
-========================================= */
+/* ==========================================
+   10. SERMON LIBRARY
+========================================== */
 
 .sermon-list {
-    max-width: 850px;
+    width: 100%;
+    max-width: 900px;
+
     margin: 25px auto;
+
     display: grid;
+
     grid-template-columns: repeat(2, minmax(0, 1fr));
+
     gap: 18px;
 }
 
+/* SERMON CARD */
+
 .sermon-item {
+    width: 100%;
+
     display: flex;
     align-items: center;
-    gap: 13px;
-    padding: 12px;
-    background: var(--sermon-card);
-    border: 1px solid var(--sermon-border);
+
+    gap: 14px;
+
+    padding: 13px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
     border-radius: 13px;
-    cursor: pointer;
+
+    box-shadow: var(--shadow);
+
     text-align: left;
-    box-shadow: var(--sermon-shadow);
-    transition: .3s;
-    min-width: 0;
+
+    cursor: pointer;
+
+    transition: var(--transition);
 }
 
 .sermon-item:hover {
     transform: translateY(-4px);
-    border-color: var(--sermon-gold);
+
+    border-color: var(--gold);
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
 }
 
+/* THUMBNAIL */
+
 .sermon-item img {
-    width: 115px;
-    height: 75px;
-    object-fit: cover;
-    border-radius: 9px;
+    width: 120px;
+    height: 78px;
+
     flex-shrink: 0;
+
+    object-fit: cover;
+
+    border-radius: 9px;
 }
+
+/* SERMON TITLE */
 
 .sermon-item strong {
     display: block;
+
+    color: var(--text);
+
     font-size: 14px;
+    font-weight: 700;
+
     line-height: 1.5;
-    color: var(--sermon-text);
+
     margin-bottom: 7px;
 }
 
+/* SERMON DETAILS */
+
 .sermon-item small {
-    color: var(--sermon-muted);
+    display: block;
+
+    color: var(--muted);
+
     font-size: 12px;
 }
 
-/* =========================================
-   SLIDER DOTS
-========================================= */
+/* ==========================================
+   11. SLIDER DOTS
+========================================== */
 
 .dots {
     display: flex;
     justify-content: center;
-    gap: 9px;
+    align-items: center;
+
+    gap: 10px;
+
     margin: 15px 0;
 }
 
 .dot {
     width: 10px;
     height: 10px;
+
+    display: inline-block;
+
+    background: var(--muted);
+
     border-radius: 50%;
-    background: var(--sermon-muted);
+
     cursor: pointer;
-    transition: .3s;
+
+    transition: var(--transition);
 }
 
 .dot.active {
     width: 28px;
-    border-radius: 10px;
-    background: var(--sermon-gold);
+
+    background: var(--gold);
+
+    border-radius: 20px;
 }
 
-/* =========================================
-   FOOTER
-========================================= */
+/* ==========================================
+   12. FOOTER
+========================================== */
 
 .footer {
-    background: var(--sermon-primary);
+    width: 100%;
+
+    padding: 30px 15px;
+
+    margin-top: 45px;
+
+    background: var(--primary);
+
     color: #ffffff;
+
     text-align: center;
-    padding: 28px 15px;
-    margin-top: 40px;
-    border-top: 3px solid var(--sermon-gold);
+
+    border-top: 3px solid var(--gold);
 }
 
 .footer p {
+    margin: 8px 0;
+
     font-size: 13px;
     line-height: 2;
-    margin: 8px 0;
 }
 
 .footer a {
-    color: var(--sermon-gold);
-    margin: 0 4px;
+    color: var(--gold);
+
     font-weight: 600;
-    transition: .3s;
+
+    margin: 0 4px;
+
+    transition: var(--transition);
 }
 
 .footer a:hover {
     color: #ffffff;
+
     text-decoration: underline;
 }
 
-/* =========================================
-   RESPONSIVE DESIGN
-========================================= */
+/* ==========================================
+   13. RESPONSIVE TABLET DESIGN
+========================================== */
 
-@media(max-width: 700px) {
+@media (max-width: 768px) {
 
     .slider-container {
-        margin: 20px auto;
-        padding: 0 12px;
-        gap: 18px;
+        margin: 25px auto;
+        padding: 0 15px;
     }
 
     .slide {
-        padding: 25px 14px;
-        border-radius: 13px;
-    }
-
-    .slide h1 {
-        font-size: 24px;
-    }
-
-    .slide p {
-        font-size: 14px;
+        padding: 28px 18px;
     }
 
     .sermon-list {
         grid-template-columns: 1fr;
-        gap: 12px;
-    }
-
-    .sermon-item img {
-        width: 105px;
-        height: 70px;
     }
 
     .sermon-controls {
@@ -404,9 +566,17 @@ body.navy .slide h1 {
         width: 100%;
     }
 
+}
+
+/* ==========================================
+   14. RESPONSIVE MOBILE DESIGN
+========================================== */
+
+@media (max-width: 480px) {
+
     .header {
-        min-height: 65px;
-        padding: 10px 15px;
+        height: 65px;
+        padding: 0 15px;
     }
 
     .header .logo img {
@@ -414,50 +584,101 @@ body.navy .slide h1 {
         height: 45px;
     }
 
+    .back-button {
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+
+    .slider-container {
+        margin: 18px auto;
+        padding: 0 12px;
+        gap: 18px;
+    }
+
+    .slide {
+        padding: 24px 13px;
+        border-radius: 13px;
+    }
+
+    .slide h1 {
+        font-size: 23px;
+    }
+
+    .slide p {
+        font-size: 13px;
+    }
+
+    .youtube-container {
+        margin: 22px auto;
+        border-radius: 10px;
+        border-width: 2px;
+    }
+
+    .sermon-item {
+        padding: 10px;
+        gap: 11px;
+    }
+
+    .sermon-item img {
+        width: 105px;
+        height: 70px;
+    }
+
+    .sermon-item strong {
+        font-size: 13px;
+    }
+
+    .sermon-item small {
+        font-size: 11px;
+    }
+
     .footer {
         padding: 25px 12px;
     }
+
 }
 
-@media(max-width: 360px) {
+/* ==========================================
+   15. VERY SMALL SCREENS
+========================================== */
+
+@media (max-width: 350px) {
 
     .sermon-item img {
         width: 85px;
-        height: 65px;
+        height: 62px;
     }
 
     .sermon-item strong {
         font-size: 12px;
     }
 
-    .sermon-item small {
-        font-size: 11px;
+    .slide h1 {
+        font-size: 20px;
     }
+
 }
 
-/* =========================================
-   ACCESSIBILITY
-========================================= */
-
-button,
-a,
-select,
-input {
-    -webkit-tap-highlight-color: transparent;
-}
+/* ==========================================
+   16. ACCESSIBILITY
+========================================== */
 
 a:focus-visible,
 input:focus-visible,
-select:focus-visible {
-    outline: 2px solid var(--sermon-gold);
+select:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--gold);
     outline-offset: 3px;
 }
 
-@media(prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
     }
-}l
+
+   }
