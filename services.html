@@ -13,7 +13,168 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
 
 
 <script src="script.js" defer></script>
+  <script>
+/* =================================
+   KFGC SERVICE REGISTRATION SYSTEM
+================================= */
 
+const serviceModal = document.getElementById("serviceModal");
+
+const closeServiceModal =
+document.getElementById("closeServiceModal");
+
+const registrationForm =
+document.getElementById("serviceRegistrationForm");
+
+const registrationMessage =
+document.getElementById("registrationMessage");
+
+
+/* OPEN SERVICE DETAILS */
+
+document.querySelectorAll(".service-link").forEach(button => {
+
+  button.addEventListener("click", function(e) {
+
+    e.preventDefault();
+
+    const card = this.closest(".service-card");
+
+    const title = card.querySelector(".service-top h3").textContent;
+
+    const description =
+    card.querySelector(".service-body > p").textContent.trim();
+
+    const details = card.querySelectorAll(".service-info div");
+
+    const day = details[0].textContent.trim();
+
+    const time = details[1].textContent.trim();
+
+    document.getElementById("modalServiceTitle").textContent = title;
+
+    document.getElementById("modalServiceDescription").textContent =
+    description;
+
+    document.getElementById("modalServiceDay").textContent = day;
+
+    document.getElementById("modalServiceTime").textContent = time;
+
+    document.getElementById("selectedService").value = title;
+
+    registrationMessage.textContent = "";
+
+    serviceModal.classList.add("show");
+
+    document.body.style.overflow = "hidden";
+
+  });
+
+});
+
+
+/* CLOSE MODAL */
+
+function closeService(){
+
+  serviceModal.classList.remove("show");
+
+  document.body.style.overflow = "";
+
+}
+
+closeServiceModal.addEventListener("click", closeService);
+
+serviceModal.addEventListener("click", function(e){
+
+  if(e.target === serviceModal){
+    closeService();
+  }
+
+});
+
+document.addEventListener("keydown", function(e){
+
+  if(e.key === "Escape"){
+    closeService();
+  }
+
+});
+
+
+/* SUBMIT REGISTRATION */
+
+registrationForm.addEventListener("submit", function(e){
+
+  e.preventDefault();
+
+  const name =
+  document.getElementById("visitorName").value.trim();
+
+  const phone =
+  document.getElementById("visitorPhone").value.trim();
+
+  const email =
+  document.getElementById("visitorEmail").value.trim();
+
+  const service =
+  document.getElementById("selectedService").value;
+
+  if(!name || !phone || !service){
+
+    registrationMessage.style.color = "red";
+
+    registrationMessage.textContent =
+    "Please complete the required fields.";
+
+    return;
+
+  }
+
+  const registration = {
+
+    id: Date.now(),
+
+    name: name,
+
+    phone: phone,
+
+    email: email,
+
+    service: service,
+
+    date: new Date().toISOString()
+
+  };
+
+
+  /* SAVE REGISTRATION */
+
+  let registrations = JSON.parse(
+    localStorage.getItem("kfgcServiceRegistrations") || "[]"
+  );
+
+  registrations.push(registration);
+
+  localStorage.setItem(
+    "kfgcServiceRegistrations",
+    JSON.stringify(registrations)
+  );
+
+
+  /* CONFIRMATION */
+
+  registrationMessage.style.color = "#16834b";
+
+  registrationMessage.textContent =
+  "Registration successful! We look forward to welcoming you.";
+
+  registrationForm.reset();
+
+  document.getElementById("selectedService").value = service;
+
+});
+</script>
 <style>
 :root{
   --navy:#08203a;
@@ -574,7 +735,120 @@ body,
 .verse-section{
   transition:background .3s ease,color .3s ease,border-color .3s ease;
 }
+/* SERVICE DETAILS MODAL */
 
+.service-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.75);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+  z-index:5000;
+}
+
+.service-modal.show{
+  display:flex;
+}
+
+.service-modal-content{
+  background:var(--card);
+  color:var(--text);
+  width:100%;
+  max-width:480px;
+  max-height:90vh;
+  overflow-y:auto;
+  padding:28px;
+  border-radius:18px;
+  position:relative;
+  box-shadow:var(--shadow);
+}
+
+.service-close{
+  position:absolute;
+  top:12px;
+  right:17px;
+  border:none;
+  background:none;
+  font-size:30px;
+  cursor:pointer;
+  color:var(--muted);
+}
+
+.service-modal-icon{
+  width:60px;
+  height:60px;
+  background:var(--navy);
+  color:var(--gold);
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  font-size:25px;
+  margin-bottom:15px;
+}
+
+.service-modal-content h2{
+  color:var(--navy);
+  margin-bottom:10px;
+}
+
+.service-modal-content h3{
+  margin:18px 0 10px;
+  color:var(--navy);
+}
+
+.modal-service-info{
+  margin:18px 0;
+}
+
+.modal-service-info p{
+  margin:10px 0;
+  font-size:14px;
+}
+
+.modal-service-info i{
+  color:var(--gold);
+  width:23px;
+}
+
+#serviceRegistrationForm input{
+  width:100%;
+  padding:13px;
+  margin:7px 0;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:var(--bg);
+  color:var(--text);
+  outline:none;
+}
+
+.service-register-btn{
+  width:100%;
+  padding:13px;
+  background:var(--gold);
+  color:var(--navy);
+  border:none;
+  border-radius:9px;
+  font-weight:800;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+#registrationMessage{
+  margin-top:12px;
+  font-size:13px;
+  font-weight:700;
+}
+
+body.dark .service-modal-content h2,
+body.dark .service-modal-content h3{
+  color:#f1c75e;
+}
+
+body.dark .service-modal-icon{
+  background:#203b57;
+  }
 </style>
 </head>
 
@@ -944,7 +1218,83 @@ Find Our Church
 
 </section>
 
+<!-- SERVICE DETAILS MODAL -->
 
+<div class="service-modal" id="serviceModal">
+
+  <div class="service-modal-content">
+
+    <button class="service-close" id="closeServiceModal">
+      &times;
+    </button>
+
+    <div class="service-modal-icon">
+      <i class="fas fa-church"></i>
+    </div>
+
+    <h2 id="modalServiceTitle">Service Details</h2>
+
+    <p id="modalServiceDescription"></p>
+
+    <div class="modal-service-info">
+
+      <p>
+        <i class="fas fa-calendar"></i>
+        <span id="modalServiceDay"></span>
+      </p>
+
+      <p>
+        <i class="fas fa-clock"></i>
+        <span id="modalServiceTime"></span>
+      </p>
+
+      <p>
+        <i class="fas fa-map-marker-alt"></i>
+        KFGC Main Church, Nyendo-Masaka
+      </p>
+
+    </div>
+
+    <hr>
+
+    <h3>Register for This Service</h3>
+
+    <form id="serviceRegistrationForm">
+
+      <input type="hidden" id="selectedService">
+
+      <input
+        type="text"
+        id="visitorName"
+        placeholder="Your Full Name"
+        required
+      >
+
+      <input
+        type="tel"
+        id="visitorPhone"
+        placeholder="Your Phone Number"
+        required
+      >
+
+      <input
+        type="email"
+        id="visitorEmail"
+        placeholder="Your Email Address"
+      >
+
+      <button type="submit" class="service-register-btn">
+        <i class="fas fa-check-circle"></i>
+        Submit Registration
+      </button>
+
+    </form>
+
+    <p id="registrationMessage"></p>
+
+  </div>
+
+</div>
 <!-- FOOTER -->
 
 <footer class="footer">
