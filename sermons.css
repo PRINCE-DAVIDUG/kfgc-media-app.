@@ -828,3 +828,127 @@ button:focus-visible {
     }
 
    }
+
+
+/* =====================================
+   RECENTLY UPLOADED SERMONS
+===================================== */
+
+.recent-sermons {
+    width: 100%;
+    max-width: 900px;
+    margin: 35px auto;
+    text-align: left;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.section-subtitle {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    color: var(--text);
+    font-size: 25px;
+    margin: 5px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.view-channel {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.view-channel:hover {
+    text-decoration: underline;
+}
+
+.recent-sermon-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.recent-sermon-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: var(--shadow);
+}
+
+.recent-sermon-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.recent-sermon-card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+}
+
+.recent-sermon-info {
+    padding: 14px;
+}
+
+.recent-sermon-info h3 {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 7px;
+}
+
+.recent-sermon-info small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.recent-play {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.loading-sermons {
+    color: var(--muted);
+    padding: 20px;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+@media(max-width: 480px) {
+
+    .recent-sermon-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+    }
+
+}
