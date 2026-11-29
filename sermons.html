@@ -167,7 +167,138 @@
     </p>
     <p>&copy; 2026 KFGC MEDIA APP. All Rights Reserved.</p>
 </footer>
+<script>
+    /* =====================================
+   KFGC RECENTLY UPLOADED SERMONS
+===================================== */
 
+const KFGC_API_KEY = "YOUR_YOUTUBE_API_KEY";
+
+const KFGC_UPLOADS_PLAYLIST =
+    "UUbg2Da3jAPU13EZd6WyKjRw";
+
+
+async function loadRecentSermons() {
+
+    const container = document.getElementById(
+        "recentlyUploadedList"
+    );
+
+    if (!container) return;
+
+    if (KFGC_API_KEY === "YOUR_YOUTUBE_API_KEY") {
+
+        container.innerHTML =
+            '<p class="loading-sermons">YouTube API key has not been configured yet.</p>';
+
+        return;
+    }
+
+    container.innerHTML =
+        '<p class="loading-sermons">Loading latest sermons...</p>';
+
+    try {
+
+        const url =
+        `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${KFGC_UPLOADS_PLAYLIST}&maxResults=8&key=${KFGC_API_KEY}`;
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Unable to load YouTube videos.");
+        }
+
+        const data = await response.json();
+
+        if (!data.items || data.items.length === 0) {
+
+            container.innerHTML =
+                '<p class="loading-sermons">No videos found.</p>';
+
+            return;
+        }
+
+        container.innerHTML = "";
+
+        data.items.forEach(item => {
+
+            const video = item.snippet;
+
+            const videoId = video.resourceId.videoId;
+
+            const title = video.title;
+
+            const thumbnail =
+                video.thumbnails.maxres?.url ||
+                video.thumbnails.high?.url ||
+                video.thumbnails.medium?.url;
+
+            const date = new Date(
+                video.publishedAt
+            ).toLocaleDateString();
+
+            const card = document.createElement("div");
+
+            card.className = "recent-sermon-card";
+
+            card.innerHTML = `
+
+                <img src="${thumbnail}"
+                     alt="Sermon thumbnail"
+                     loading="lazy">
+
+                <div class="recent-sermon-info">
+
+                    <h3></h3>
+
+                    <small>Uploaded: ${date}</small>
+
+                    <span class="recent-play">
+                        ▶ Watch Video
+                    </span>
+
+                </div>
+
+            `;
+
+            card.querySelector("h3").textContent = title;
+
+            card.addEventListener("click", () => {
+
+                playSermon(videoId);
+
+                document.getElementById(
+                    "youtubePlayer"
+                ).scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            });
+
+            container.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        container.innerHTML =
+            '<p class="loading-sermons">Unable to load videos. Please try again later.</p>';
+
+    }
+
+}
+
+
+/* LOAD WHEN PAGE OPENS */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    loadRecentSermons
+);
+</script>
 <script src="sermons.js"></script>
 </body>
     </html>
