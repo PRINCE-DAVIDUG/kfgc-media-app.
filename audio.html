@@ -1,572 +1,949 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Audio Sermons-KFGC MEDIA APP </title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!-- Favicon -->
-  <link rel="icon" href="favicon.ico" type="image/x-icon">
-  <!-- Font Awesome -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
+<meta name="theme-color" content="#08203a">
+
+<title>Audio Sermons | KFGC Media App</title>
+
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- EXISTING KFGC SHARED THEME CONTROLLER -->
 <script src="script.js" defer></script>
+
 <style>
-/* ================================
+
+/* =====================================
    KFGC AUDIO SERMONS
-   MODERN STREAMING DESIGN
-================================ */
+   NAVY & GOLD DESIGN
+===================================== */
 
 :root {
-  --navy: #08203a;
-  --navy-light: #10385e;
-  --gold: #d9a441;
-  --gold-light: #f4d58b;
-  --bg: #f3f5f8;
-  --white: #ffffff;
-  --text: #182333;
-  --muted: #788494;
-  --border: #e5e9ef;
-  --shadow: 0 5px 20px rgba(8,32,58,0.08);
+
+    --navy: #08203a;
+    --navy-light: #10385e;
+
+    --gold: #d9a441;
+    --gold-light: #f4d58b;
+
+    --bg: #f3f5f8;
+    --surface: #ffffff;
+    --surface-2: #edf1f7;
+
+    --text: #182333;
+    --muted: #788494;
+
+    --border: #e5e9ef;
+
+    --shadow: 0 5px 20px rgba(8,32,58,0.08);
+
 }
 
+/* =====================================
+   DARK THEME VARIABLES
+   CONTROLLED BY KFGC SCRIPT.JS
+===================================== */
+
+html[data-theme="dark"] {
+
+    --bg: #071421;
+    --surface: #10263b;
+    --surface-2: #18344c;
+
+    --text: #f4f7fb;
+    --muted: #aab8c7;
+
+    --border: #29445c;
+
+    --shadow: 0 5px 20px rgba(0,0,0,0.22);
+
+}
+
+/* BODY CLASS SUPPORT */
+
+body.dark {
+
+    --bg: #071421;
+    --surface: #10263b;
+    --surface-2: #18344c;
+
+    --text: #f4f7fb;
+    --muted: #aab8c7;
+
+    --border: #29445c;
+
+    --shadow: 0 5px 20px rgba(0,0,0,0.22);
+
+}
+
+/* =====================================
+   GLOBAL
+===================================== */
+
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  padding-bottom: 30px;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: var(--bg);
+    color: var(--text);
+
+    padding-bottom: 25px;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+
 }
 
-/* HEADER */
+button,
+input,
+a {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* =====================================
+   HEADER
+===================================== */
 
 .header {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  background: var(--navy);
-  color: var(--white);
-  padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.18);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: var(--navy);
+    color: white;
+
+    padding: 12px 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.18);
+
 }
 
 .back-button {
-  color: var(--gold);
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 14px;
+
+    color: var(--gold);
+
+    text-decoration: none;
+
+    font-weight: bold;
+    font-size: 14px;
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
 }
 
 .logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
 }
 
 .logo img {
-  width: 43px;
-  height: 43px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid var(--gold);
+
+    width: 43px;
+    height: 43px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 2px solid var(--gold);
+
 }
 
 .logo p {
-  font-size: 14px;
-  font-weight: bold;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    color: white;
+
 }
 
-/* MAIN CONTAINER */
+/* =====================================
+   MAIN CONTAINER
+===================================== */
 
 main {
-  max-width: 950px;
-  margin: auto;
-  padding: 18px 15px;
+
+    max-width: 950px;
+
+    margin: auto;
+
+    padding: 20px 15px;
+
 }
 
-/* WELCOME SECTION */
+/* =====================================
+   WELCOME SECTION
+===================================== */
 
 .welcome-section {
-  background: linear-gradient(135deg, var(--navy), var(--navy-light));
-  color: white;
-  padding: 28px 20px;
-  border-radius: 18px;
-  margin-bottom: 22px;
-  position: relative;
-  overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        var(--navy),
+        var(--navy-light)
+    );
+
+    color: white;
+
+    padding: 30px 22px;
+
+    border-radius: 18px;
+
+    margin-bottom: 25px;
+
+    position: relative;
+
+    overflow: hidden;
+
 }
 
-.welcome-section h1 {
-  font-size: 23px;
-  margin-bottom: 10px;
-}
+.welcome-section::after {
 
-.welcome-section p {
-  color: #d9e3ed;
-  font-size: 14px;
-  line-height: 1.6;
+    content: "";
+
+    position: absolute;
+
+    width: 150px;
+    height: 150px;
+
+    border-radius: 50%;
+
+    border: 25px solid rgba(217,164,65,0.12);
+
+    right: -35px;
+    bottom: -55px;
+
 }
 
 .welcome-icon {
-  font-size: 45px;
-  color: var(--gold);
-  margin-bottom: 12px;
+
+    font-size: 45px;
+
+    color: var(--gold);
+
+    margin-bottom: 15px;
+
 }
 
-/* SECTION HEADINGS */
+.welcome-section h1 {
+
+    font-size: 24px;
+
+    margin-bottom: 10px;
+
+    color: white;
+
+}
+
+.welcome-section p {
+
+    color: #d9e3ed;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    max-width: 600px;
+
+}
+
+/* =====================================
+   SECTION HEADINGS
+===================================== */
 
 .section-title {
-  font-size: 19px;
-  font-weight: bold;
-  margin: 25px 0 15px;
-  color: var(--navy);
+
+    font-size: 19px;
+
+    font-weight: bold;
+
+    margin: 27px 0 15px;
+
+    color: var(--text);
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
 }
 
-/* SEARCH */
+.section-title i {
+
+    color: var(--gold);
+
+}
+
+/* =====================================
+   SEARCH
+===================================== */
 
 .search-container {
-  margin: 20px 0;
+
+    margin-bottom: 22px;
+
 }
 
 .search-container input {
-  width: 100%;
-  padding: 14px 16px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: white;
-  font-size: 15px;
-  outline: none;
-  box-shadow: var(--shadow);
+
+    width: 100%;
+
+    padding: 15px 17px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    background: var(--surface);
+
+    color: var(--text);
+
+    font-size: 15px;
+
+    outline: none;
+
+    box-shadow: var(--shadow);
+
+    transition: 0.3s;
+
 }
 
 .search-container input:focus {
-  border-color: var(--gold);
+
+    border-color: var(--gold);
+
+    box-shadow: 0 0 0 3px rgba(217,164,65,0.13);
+
 }
 
-/* FEATURED PLAYER */
+.search-container input::placeholder {
+
+    color: var(--muted);
+
+}
+
+/* =====================================
+   FEATURED PLAYER
+===================================== */
 
 .featured-player {
-  background: white;
-  border-radius: 18px;
-  padding: 20px;
-  box-shadow: var(--shadow);
-  margin-bottom: 25px;
-  border: 1px solid var(--border);
+
+    background: var(--surface);
+
+    border-radius: 18px;
+
+    padding: 20px;
+
+    box-shadow: var(--shadow);
+
+    margin-bottom: 25px;
+
+    border: 1px solid var(--border);
+
+    transition: 0.3s;
+
 }
 
 .player-artwork {
-  height: 150px;
-  background: linear-gradient(135deg, var(--navy), #174b76);
-  border-radius: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 18px;
+
+    height: 160px;
+
+    background: linear-gradient(
+        135deg,
+        var(--navy),
+        #174b76
+    );
+
+    border-radius: 14px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 20px;
+
 }
 
 .player-artwork i {
-  font-size: 65px;
-  color: var(--gold);
+
+    font-size: 65px;
+
+    color: var(--gold);
+
 }
 
 .player-info {
-  text-align: center;
+
+    text-align: center;
+
 }
 
 .player-info h2 {
-  font-size: 19px;
-  margin-bottom: 7px;
-  color: var(--navy);
+
+    font-size: 20px;
+
+    margin-bottom: 8px;
+
+    color: var(--text);
+
+    line-height: 1.4;
+
 }
 
 .player-info p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 15px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    margin-bottom: 12px;
+
 }
 
 audio {
-  width: 100%;
-  margin: 12px 0;
+
+    width: 100%;
+
+    margin: 12px 0;
+
 }
 
-/* PLAYER BUTTONS */
+/* =====================================
+   PLAYER CONTROLS
+===================================== */
 
 .player-controls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 25px;
-  margin: 15px 0;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 28px;
+
+    margin: 17px 0 5px;
+
 }
 
 .player-controls button {
-  border: none;
-  background: none;
-  color: var(--navy);
-  font-size: 22px;
-  cursor: pointer;
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--text);
+
+    font-size: 23px;
+
+    cursor: pointer;
+
+}
+
+.player-controls button:active {
+
+    transform: scale(0.92);
+
 }
 
 .player-controls .play-button {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: var(--gold);
-  color: var(--navy);
-  font-size: 21px;
+
+    width: 55px;
+    height: 55px;
+
+    border-radius: 50%;
+
+    background: var(--gold);
+
+    color: var(--navy);
+
+    font-size: 21px;
+
+    box-shadow: 0 4px 12px rgba(217,164,65,0.25);
+
 }
 
-/* SERMON LIST */
+/* =====================================
+   SERMON CARDS
+===================================== */
 
 .sermon {
-  background: white;
-  border-radius: 14px;
-  padding: 15px;
-  margin-bottom: 13px;
-  box-shadow: var(--shadow);
-  border: 1px solid var(--border);
+
+    background: var(--surface);
+
+    border-radius: 14px;
+
+    padding: 17px;
+
+    margin-bottom: 14px;
+
+    box-shadow: var(--shadow);
+
+    border: 1px solid var(--border);
+
+    transition: 0.3s;
+
+}
+
+.sermon:hover {
+
+    transform: translateY(-2px);
+
 }
 
 .sermon h3 {
-  color: var(--navy);
-  font-size: 16px;
-  margin-bottom: 7px;
+
+    color: var(--text);
+
+    font-size: 16px;
+
+    line-height: 1.5;
+
+    margin-bottom: 8px;
+
 }
 
 .meta {
-  color: var(--muted);
-  font-size: 12px;
-  margin-bottom: 12px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    margin-bottom: 15px;
+
 }
 
+/* =====================================
+   SERMON ACTIONS
+===================================== */
+
 .sermon-actions {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+
 }
 
 .download-btn,
 .play-btn {
-  display: inline-block;
-  padding: 10px 14px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: bold;
-  border: none;
-  cursor: pointer;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 11px 15px;
+
+    border-radius: 9px;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    border: none;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
 }
 
 .download-btn {
-  background: var(--navy);
-  color: white;
+
+    background: var(--navy);
+
+    color: white;
+
 }
 
 .play-btn {
-  background: var(--gold);
-  color: var(--navy);
+
+    background: var(--gold);
+
+    color: var(--navy);
+
 }
 
-/* STATUS */
+.download-btn:active,
+.play-btn:active {
 
-.status {
-  text-align: center;
-  padding: 30px 15px;
-  color: var(--muted);
-  font-size: 14px;
+    transform: scale(0.96);
+
 }
 
-/* EMPTY STATE */
+/* =====================================
+   LOADING AND EMPTY STATES
+===================================== */
 
+.status,
 .empty-state {
-  text-align: center;
-  padding: 30px 15px;
-  color: var(--muted);
+
+    text-align: center;
+
+    padding: 35px 15px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+    background: var(--surface);
+
+    border-radius: 14px;
+
+    border: 1px solid var(--border);
+
 }
 
-/* FOOTER */
+.status i {
+
+    margin-right: 7px;
+
+    color: var(--gold);
+
+}
+
+/* =====================================
+   FOOTER
+===================================== */
 
 footer {
-  background: var(--navy);
-  color: white;
-  text-align: center;
-  padding: 20px 12px;
-  margin-top: 30px;
-  font-size: 12px;
+
+    background: var(--navy);
+
+    color: white;
+
+    text-align: center;
+
+    padding: 22px 12px;
+
+    margin-top: 35px;
+
+    font-size: 12px;
+
 }
 
 footer p {
-  line-height: 1.8;
-}
 
-footer span {
-  color: var(--gold);
-}
+    color: white;
 
-/* MOBILE RESPONSIVENESS */
-
-@media (max-width: 480px) {
-
-  .welcome-section h1 {
-    font-size: 20px;
-  }
-
-  .player-artwork {
-    height: 125px;
-  }
-
-  .player-artwork i {
-    font-size: 50px;
-  }
-
-  .sermon {
-    padding: 13px;
-  }
-
-  .logo p {
-    font-size: 12px;
-  }
+    line-height: 1.8;
 
 }
-  /* ================================
-KFGC DARK & LIGHT THEME
-================================ */
 
-/* LIGHT THEME */
-:root,
-[data-theme="light"] {
---bg: #f4f6fa;
---surface: #ffffff;
---surface-2: #edf1f7;
---text: #08203a;
---muted: #68778a;
---border: #dce3ec;
---primary: #08203a;
---accent: #d9a441;
---shadow: 0 4px 15px rgba(0,0,0,0.07);
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media(max-width: 480px) {
+
+    .welcome-section {
+
+        padding: 25px 18px;
+
+    }
+
+    .welcome-section h1 {
+
+        font-size: 21px;
+
+    }
+
+    .player-artwork {
+
+        height: 130px;
+
+    }
+
+    .player-artwork i {
+
+        font-size: 52px;
+
+    }
+
+    .sermon {
+
+        padding: 14px;
+
+    }
+
+    .logo p {
+
+        font-size: 12px;
+
+    }
+
+    .download-btn,
+    .play-btn {
+
+        padding: 10px 12px;
+
+        font-size: 12px;
+
+    }
+
 }
 
-/* DARK THEME */
-[data-theme="dark"] {
---bg: #071421;
---surface: #10263b;
---surface-2: #18344c;
---text: #f4f7fb;
---muted: #aab8c7;
---border: #29445c;
---primary: #d9a441;
---accent: #e8b94f;
---shadow: 0 4px 18px rgba(0,0,0,0.25);
-}
+/* =====================================
+   THEME TRANSITIONS
+===================================== */
 
-/* APPLY THEME */
-body {
-background: var(--bg);
-color: var(--text);
-transition: background 0.3s ease, color 0.3s ease;
-}
-
-header,
-footer,
-.card,
-.sermon-card,
-.player-container,
+.header,
 .featured-player,
-.search-container,
-section {
-transition: background 0.3s ease, color 0.3s ease;
+.sermon,
+.search-container input,
+.section-title,
+footer {
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+
 }
 
-/* SURFACES */
-.card,
-.sermon-card,
-.player-container,
-.featured-player {
-background: var(--surface);
-color: var(--text);
-border-color: var(--border);
-box-shadow: var(--shadow);
-}
-
-/* TEXT */
-h1, h2, h3, h4, p, span, label {
-color: inherit;
-}
-
-.muted,
-.subtitle,
-.description {
-color: var(--muted);
-}
-
-/* INPUTS */
-input,
-select,
-textarea {
-background: var(--surface);
-color: var(--text);
-border: 1px solid var(--border);
-}
-
-input::placeholder {
-color: var(--muted);
-}
-
-/* BUTTONS */
-button {
-transition: background 0.3s ease, color 0.3s ease;
-}
-
-
-  /* KFGC SHARED DARK THEME */
-/* KFGC SHARED THEME */
-
-body,
-header,
-footer,
-.card,
-.sermon-card,
-.featured-player,
-.player-container {
-    transition: background 0.3s ease, color 0.3s ease;
-}
-
-/* DARK MODE */
-
-body.dark {
-    background: #071421;
-    color: #ffffff;
-}
-
-body.dark .card,
-body.dark .sermon-card,
-body.dark .featured-player,
-body.dark .player-container {
-    background: #10263b;
-    color: #ffffff;
-    border-color: #29445c;
-}
-
-body.dark input,
-body.dark select {
-    background: #10263b;
-    color: #ffffff;
-    border-color: #29445c;
-}
 </style>
 </head>
 
 <body>
+
+<!-- =====================================
+     HEADER
+===================================== -->
+
 <header class="header">
-  <a href="javascript:history.back()" class="back-button">← Back</a>
-  <div class="logo">
-    <img src="kfgc.jpg" alt="Church Logo">
-    <p>KFGC Audio Sermons</p>
-  </div> 
+
+    <a href="javascript:history.back()" class="back-button">
+        <i class="fas fa-arrow-left"></i> Back
+    </a>
+
+    <div class="logo">
+
+        <img src="kfgc.jpg" alt="KFGC Logo">
+
+        <p>KFGC Audio Sermons</p>
+
+    </div>
+
 </header>
 
-<main>  <!-- WELCOME SECTION -->  <section class="welcome-section"><div class="welcome-icon">
-  <i class="fas fa-headphones"></i>
+
+<main>
+
+<!-- =====================================
+     WELCOME SECTION
+===================================== -->
+
+<section class="welcome-section">
+
+    <div class="welcome-icon">
+        <i class="fas fa-headphones"></i>
+    </div>
+
+    <h1>Grow Through God's Word</h1>
+
+    <p>
+        Listen to inspiring sermons, strengthen your faith,
+        and grow spiritually with Kirinda Full Gospel Church.
+    </p>
+
+</section>
+
+
+<!-- =====================================
+     FEATURED AUDIO PLAYER
+===================================== -->
+
+<h2 class="section-title">
+    <i class="fas fa-play-circle"></i>
+    Now Playing
+</h2>
+
+<section class="featured-player">
+
+    <div class="player-artwork">
+
+        <i class="fas fa-music"></i>
+
+    </div>
+
+    <div class="player-info">
+
+        <h2 id="currentTitle">
+            Select a Sermon
+        </h2>
+
+        <p id="currentPreacher">
+            KFGC Audio Ministry
+        </p>
+
+        <audio id="mainAudioPlayer" controls preload="none">
+            Your browser does not support audio playback.
+        </audio>
+
+    </div>
+
+    <div class="player-controls">
+
+        <button id="previousBtn" title="Previous Sermon">
+            <i class="fas fa-backward"></i>
+        </button>
+
+        <button class="play-button" id="mainPlayBtn" title="Play/Pause">
+            <i class="fas fa-play"></i>
+        </button>
+
+        <button id="nextBtn" title="Next Sermon">
+            <i class="fas fa-forward"></i>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     SERMON SEARCH
+===================================== -->
+
+<h2 class="section-title">
+    <i class="fas fa-search"></i>
+    Find Sermons
+</h2>
+
+<div class="search-container">
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search by sermon title or preacher..."
+    >
+
 </div>
 
-<h1>Grow Through God's Word</h1>
 
-<p>
-  Listen to inspiring sermons, strengthen your faith,
-  and grow spiritually with Kirinda Full Gospel Church.
-</p>
+<!-- =====================================
+     SERMON PLAYLIST
+===================================== -->
 
-  </section>  <!-- FEATURED AUDIO PLAYER -->  <h2 class="section-title">
-    <i class="fas fa-play-circle"></i> Now Playing
-  </h2>  <section class="featured-player"><div class="player-artwork">
-  <i class="fas fa-music"></i>
-</div>
+<h2 class="section-title">
+    <i class="fas fa-list"></i>
+    Available Sermons
+</h2>
 
-<div class="player-info">
+<div id="sermonList">
 
-  <h2 id="currentTitle">Select a Sermon</h2>
-
-  <p id="currentPreacher">
-    KFGC Audio Ministry
-  </p>
-
-  <audio id="mainAudioPlayer" controls preload="none">
-    Your browser does not support audio playback.
-  </audio>
+    <div class="status">
+        <i class="fas fa-spinner fa-spin"></i>
+        Loading sermons...
+    </div>
 
 </div>
 
-<div class="player-controls">
+</main>
 
-  <button id="previousBtn" title="Previous Sermon">
-    <i class="fas fa-backward"></i>
-  </button>
 
-  <button class="play-button" id="mainPlayBtn" title="Play/Pause">
-    <i class="fas fa-play"></i>
-  </button>
-
-  <button id="nextBtn" title="Next Sermon">
-    <i class="fas fa-forward"></i>
-  </button>
-
-</div>
-
-  </section>  <!-- SERMON SEARCH -->  <h2 class="section-title">
-    <i class="fas fa-search"></i> Find Sermons
-  </h2>  <div class="search-container"><input
-  type="text"
-  id="searchInput"
-  placeholder="Search by sermon title or preacher..."
->
-
-  </div>  <!-- SERMON PLAYLIST -->  <h2 class="section-title">
-    <i class="fas fa-list"></i> Available Sermons
-  </h2>  <div id="sermonList"><div class="status">
-  <i class="fas fa-spinner fa-spin"></i>
-  Loading sermons...
-</div>
-
-  </div></main>
+<!-- =====================================
+     FOOTER
+===================================== -->
 
 <footer>
-  <p>&copy; 2026 KFGC MEDIA APP. All Rights Reserved.</p>
+
+    <p>
+        &copy; 2026 KFGC MEDIA APP.
+        All Rights Reserved.
+    </p>
+
+    <p>
+        Kirinda Full Gospel Church |
+        Nyendo - Masaka
+    </p>
+
 </footer>
+
+
+<!-- =====================================
+     KFGC AUDIO SERMONS JAVASCRIPT
+===================================== -->
 
 <script>
 
 // =====================================
-// KFGC AUDIO SERMONS SYSTEM
+// GOOGLE SHEETS API
 // =====================================
 
-// GOOGLE SHEETS API
-const API_URL = "https://script.google.com/macros/s/AKfycbxTCTcgh9x-JWh-3Zy6NjXgW-_52fhJpbk_KevClMdfZG1pZdlMaeobrTpf_orMyL8y/exec";
+const API_URL =
+"https://script.google.com/macros/s/AKfycbxTCTcgh9x-JWh-3Zy6NjXgW-_52fhJpbk_KevClMdfZG1pZdlMaeobrTpf_orMyL8y/exec";
 
-// ELEMENTS
+
+// =====================================
+// PAGE ELEMENTS
+// =====================================
+
 const list = document.getElementById("sermonList");
+
 const searchInput = document.getElementById("searchInput");
 
-const audioPlayer = document.getElementById("mainAudioPlayer");
+const audioPlayer =
+document.getElementById("mainAudioPlayer");
 
-const currentTitle = document.getElementById("currentTitle");
-const currentPreacher = document.getElementById("currentPreacher");
+const currentTitle =
+document.getElementById("currentTitle");
 
-const playBtn = document.getElementById("mainPlayBtn");
-const previousBtn = document.getElementById("previousBtn");
-const nextBtn = document.getElementById("nextBtn");
+const currentPreacher =
+document.getElementById("currentPreacher");
 
+const playBtn =
+document.getElementById("mainPlayBtn");
+
+const previousBtn =
+document.getElementById("previousBtn");
+
+const nextBtn =
+document.getElementById("nextBtn");
+
+
+// =====================================
 // DATA
+// =====================================
+
 let sermonsData = [];
+
 let currentIndex = -1;
 
 
@@ -578,26 +955,42 @@ async function loadSermons() {
 
     try {
 
+        list.innerHTML = `
+            <div class="status">
+                <i class="fas fa-spinner fa-spin"></i>
+                Loading sermons...
+            </div>
+        `;
+
         const response = await fetch(API_URL);
 
         if (!response.ok) {
-            throw new Error("Unable to fetch sermons");
+
+            throw new Error("Unable to fetch sermons.");
+
         }
 
         const data = await response.json();
 
         if (!Array.isArray(data)) {
-            throw new Error("Invalid sermon data");
+
+            throw new Error("Invalid sermon data.");
+
         }
 
         sermonsData = data;
 
         if (sermonsData.length === 0) {
 
-            list.innerHTML =
-            "<div class='status'>No sermons available yet.</div>";
+            list.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-music"></i>
+                    <p>No sermons available yet.</p>
+                </div>
+            `;
 
             return;
+
         }
 
         renderSermons(sermonsData);
@@ -606,10 +999,15 @@ async function loadSermons() {
 
     catch(error) {
 
-        console.error(error);
+        console.error("KFGC Sermons Error:", error);
 
-        list.innerHTML =
-        "<div class='status'>Failed to load sermons. Please try again later.</div>";
+        list.innerHTML = `
+            <div class="status">
+                <i class="fas fa-exclamation-circle"></i>
+                Failed to load sermons.
+                Please check your internet connection.
+            </div>
+        `;
 
     }
 
@@ -617,7 +1015,7 @@ async function loadSermons() {
 
 
 // =====================================
-// RENDER SERMONS
+// DISPLAY SERMONS
 // =====================================
 
 function renderSermons(sermons) {
@@ -626,10 +1024,15 @@ function renderSermons(sermons) {
 
     if (sermons.length === 0) {
 
-        list.innerHTML =
-        "<div class='status'>No matching sermons found.</div>";
+        list.innerHTML = `
+            <div class="empty-state">
+                <i class="fas fa-search"></i>
+                <p>No matching sermons found.</p>
+            </div>
+        `;
 
         return;
+
     }
 
     sermons.forEach(sermon => {
@@ -641,9 +1044,13 @@ function renderSermons(sermons) {
         card.className = "sermon";
 
         const title = document.createElement("h3");
-        title.textContent = sermon.title || "Untitled Sermon";
+
+        title.textContent =
+        sermon.title || "Untitled Sermon";
+
 
         const meta = document.createElement("div");
+
         meta.className = "meta";
 
         meta.textContent =
@@ -651,8 +1058,11 @@ function renderSermons(sermons) {
         " · " +
         (sermon.date || "");
 
+
         const actions = document.createElement("div");
+
         actions.className = "sermon-actions";
+
 
         const playButton = document.createElement("button");
 
@@ -667,11 +1077,14 @@ function renderSermons(sermons) {
 
         });
 
+
         actions.appendChild(playButton);
+
 
         if (sermon.fileId) {
 
-            const downloadButton = document.createElement("a");
+            const downloadButton =
+            document.createElement("a");
 
             downloadButton.className = "download-btn";
 
@@ -680,6 +1093,7 @@ function renderSermons(sermons) {
             encodeURIComponent(sermon.fileId);
 
             downloadButton.target = "_blank";
+
             downloadButton.rel = "noopener";
 
             downloadButton.innerHTML =
@@ -689,8 +1103,11 @@ function renderSermons(sermons) {
 
         }
 
+
         card.appendChild(title);
+
         card.appendChild(meta);
+
         card.appendChild(actions);
 
         list.appendChild(card);
@@ -706,7 +1123,11 @@ function renderSermons(sermons) {
 
 function playSermon(index) {
 
-    if (index < 0 || index >= sermonsData.length) return;
+    if (index < 0 || index >= sermonsData.length) {
+
+        return;
+
+    }
 
     const sermon = sermonsData[index];
 
@@ -715,32 +1136,39 @@ function playSermon(index) {
         alert("Audio file is not available.");
 
         return;
+
     }
 
     currentIndex = index;
 
+
     const audioUrl =
-"https://drive.google.com/uc?export=download&id=" +
-encodeURIComponent(sermon.fileId);
+    "https://drive.google.com/uc?export=download&id=" +
+    encodeURIComponent(sermon.fileId);
+
+
     currentTitle.textContent =
     sermon.title || "Untitled Sermon";
+
 
     currentPreacher.textContent =
     (sermon.preacher || "KFGC Audio Ministry") +
     " · " +
     (sermon.date || "");
 
+
     audioPlayer.pause();
 
-audioPlayer.src = audioUrl;
+    audioPlayer.src = audioUrl;
 
-audioPlayer.load();
+    audioPlayer.load();
 
-audioPlayer.play().catch(error => {
 
-    console.error("KFGC Audio Error:", error);
+    audioPlayer.play().catch(error => {
 
-});
+        console.error("KFGC Audio Playback Error:", error);
+
+    });
 
 }
 
@@ -760,11 +1188,16 @@ playBtn.addEventListener("click", () => {
         }
 
         return;
+
     }
 
     if (audioPlayer.paused) {
 
-        audioPlayer.play();
+        audioPlayer.play().catch(error => {
+
+            console.error(error);
+
+        });
 
     } else {
 
@@ -776,7 +1209,7 @@ playBtn.addEventListener("click", () => {
 
 
 // =====================================
-// UPDATE PLAY BUTTON ICON
+// UPDATE PLAYER ICON
 // =====================================
 
 audioPlayer.addEventListener("play", () => {
@@ -786,10 +1219,25 @@ audioPlayer.addEventListener("play", () => {
 
 });
 
+
 audioPlayer.addEventListener("pause", () => {
 
     playBtn.innerHTML =
     '<i class="fas fa-play"></i>';
+
+});
+
+
+// =====================================
+// AUDIO ERROR MESSAGE
+// =====================================
+
+audioPlayer.addEventListener("error", () => {
+
+    console.error(
+        "Audio could not be loaded:",
+        audioPlayer.error
+    );
 
 });
 
@@ -878,4 +1326,4 @@ loadSermons();
 </script>
 
 </body>
-  </html>
+</html>
