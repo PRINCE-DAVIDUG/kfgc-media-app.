@@ -339,113 +339,45 @@ footer span {
 
 }
 
-  /* ================================
-KFGC DARK & LIGHT THEME
-================================ */
+  /* KFGC SHARED DARK THEME */
 
-/* LIGHT THEME */
-:root,
-[data-theme="light"] {
---bg: #f4f6fa;
---surface: #ffffff;
---surface-2: #edf1f7;
---text: #08203a;
---muted: #68778a;
---border: #dce3ec;
---primary: #08203a;
---accent: #d9a441;
---shadow: 0 4px 15px rgba(0,0,0,0.07);
-}
-
-/* DARK THEME */
-[data-theme="dark"] {
---bg: #071421;
---surface: #10263b;
---surface-2: #18344c;
---text: #f4f7fb;
---muted: #aab8c7;
---border: #29445c;
---primary: #d9a441;
---accent: #e8b94f;
---shadow: 0 4px 18px rgba(0,0,0,0.25);
-}
-
-/* APPLY THEME */
-body {
-background: var(--bg);
-color: var(--text);
-transition: background 0.3s ease, color 0.3s ease;
-}
-
+body,
 header,
 footer,
 .card,
 .sermon-card,
-.player-container,
 .featured-player,
-.search-container,
-section {
-transition: background 0.3s ease, color 0.3s ease;
+.player-container {
+    transition: background 0.3s ease, color 0.3s ease;
 }
 
-/* SURFACES */
-.card,
-.sermon-card,
-.player-container,
-.featured-player {
-background: var(--surface);
-color: var(--text);
-border-color: var(--border);
-box-shadow: var(--shadow);
+body.dark {
+    background: #071421;
+    color: #ffffff;
 }
 
-/* TEXT */
-h1, h2, h3, h4, p, span, label {
-color: inherit;
+body.dark .card,
+body.dark .sermon-card,
+body.dark .featured-player,
+body.dark .player-container {
+    background: #10263b;
+    color: #ffffff;
+    border-color: #29445c;
 }
 
-.muted,
-.subtitle,
-.description {
-color: var(--muted);
+body.dark input,
+body.dark select {
+    background: #10263b;
+    color: #ffffff;
+    border-color: #29445c;
 }
 
-/* INPUTS */
-input,
-select,
-textarea {
-background: var(--surface);
-color: var(--text);
-border: 1px solid var(--border);
+body.dark p,
+body.dark h1,
+body.dark h2,
+body.dark h3 {
+    color: inherit;
 }
-
-input::placeholder {
-color: var(--muted);
-}
-
-/* BUTTONS */
-button {
-transition: background 0.3s ease, color 0.3s ease;
-}
-
-/* THEME TOGGLE BUTTON */
-.theme-toggle {
-width: 42px;
-height: 42px;
-border: 1px solid var(--border);
-border-radius: 50%;
-background: var(--surface);
-color: var(--text);
-font-size: 19px;
-cursor: pointer;
-display: inline-flex;
-align-items: center;
-justify-content: center;
-}
-
-.theme-toggle:hover {
-background: var(--surface-2);
-  }
 </style>
 </head>
 
