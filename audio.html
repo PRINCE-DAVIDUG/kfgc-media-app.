@@ -11,103 +11,334 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
 <script src="script.js" defer></script>
+<style>
+/* ================================
+   KFGC AUDIO SERMONS
+   MODERN STREAMING DESIGN
+================================ */
 
-  <style>
-    :root {
-      --primary: #08203a;
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --text: #222;
-      --muted: #666;
-    }
+:root {
+  --navy: #08203a;
+  --navy-light: #10385e;
+  --gold: #d9a441;
+  --gold-light: #f4d58b;
+  --bg: #f3f5f8;
+  --white: #ffffff;
+  --text: #182333;
+  --muted: #788494;
+  --border: #e5e9ef;
+  --shadow: 0 5px 20px rgba(8,32,58,0.08);
+}
 
-    * { box-sizing: border-box; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding-bottom: 30px;
+}
 
-    header {
-      background: var(--primary);
-      color: #fff;
-      padding: 1.2rem;
-      text-align: center;
-    }
+/* HEADER */
 
-    header h1 { margin: 0; font-size: 1.4rem; }
-    header p { margin: .3rem 0 0; font-size: .9rem; opacity: .9; }
-
-    main {
-      max-width: 900px;
-      margin: 1rem auto;
-      padding: 0 1rem;
-    }
-
-    .search-container {
-      margin-bottom: 1rem;
-      text-align: center;
-    }
-
-    .search-container input {
-      width: 80%;
-      padding: .6rem 1rem;
-      font-size: 1rem;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-    }
-
-    .sermon {
-      background: var(--card);
-      border-radius: 10px;
-      padding: 1rem;
-      margin-bottom: 1rem;
-      box-shadow: 0 2px 6px rgba(0,0,0,.08);
-    }
-
-    .sermon h3 { margin: 0 0 .3rem; font-size: 1.1rem; }
-    .meta { font-size: .85rem; color: var(--muted); margin-bottom: .6rem; }
-    audio { width: 100%; outline: none; margin-bottom: .5rem; }
-
-    .download-btn {
-      display: inline-block;
-      padding: .4rem .8rem;
-      background: var(--primary);
-      color: #fff;
-      border-radius: 6px;
-      text-decoration: none;
-      font-size: .85rem;
-    }
-  .header {
+.header {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: #08203a;
-  color: #ffffff;
-  padding: 0.8rem 1rem;
+  background: var(--navy);
+  color: var(--white);
+  padding: 12px 16px;
   display: flex;
   align-items: center;
-  gap: 50%;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
-}
-  .logo img {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  object-fit: cover;
+  justify-content: space-between;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.18);
 }
 
 .back-button {
-  color: #d9a441;
+  color: var(--gold);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: bold;
+  font-size: 14px;
 }
-  
-    .status { text-align: center; padding: 2rem; color: var(--nav); }
-    footer { text-align: center; padding: 1rem; font-size: .8rem; color: var(--muted); background-color: #08203a; }
-  </style>
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+}
+
+.logo p {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* MAIN CONTAINER */
+
+main {
+  max-width: 950px;
+  margin: auto;
+  padding: 18px 15px;
+}
+
+/* WELCOME SECTION */
+
+.welcome-section {
+  background: linear-gradient(135deg, var(--navy), var(--navy-light));
+  color: white;
+  padding: 28px 20px;
+  border-radius: 18px;
+  margin-bottom: 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome-section h1 {
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.welcome-section p {
+  color: #d9e3ed;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.welcome-icon {
+  font-size: 45px;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+/* SECTION HEADINGS */
+
+.section-title {
+  font-size: 19px;
+  font-weight: bold;
+  margin: 25px 0 15px;
+  color: var(--navy);
+}
+
+/* SEARCH */
+
+.search-container {
+  margin: 20px 0;
+}
+
+.search-container input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  font-size: 15px;
+  outline: none;
+  box-shadow: var(--shadow);
+}
+
+.search-container input:focus {
+  border-color: var(--gold);
+}
+
+/* FEATURED PLAYER */
+
+.featured-player {
+  background: white;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 25px;
+  border: 1px solid var(--border);
+}
+
+.player-artwork {
+  height: 150px;
+  background: linear-gradient(135deg, var(--navy), #174b76);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.player-artwork i {
+  font-size: 65px;
+  color: var(--gold);
+}
+
+.player-info {
+  text-align: center;
+}
+
+.player-info h2 {
+  font-size: 19px;
+  margin-bottom: 7px;
+  color: var(--navy);
+}
+
+.player-info p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+audio {
+  width: 100%;
+  margin: 12px 0;
+}
+
+/* PLAYER BUTTONS */
+
+.player-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin: 15px 0;
+}
+
+.player-controls button {
+  border: none;
+  background: none;
+  color: var(--navy);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.player-controls .play-button {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 21px;
+}
+
+/* SERMON LIST */
+
+.sermon {
+  background: white;
+  border-radius: 14px;
+  padding: 15px;
+  margin-bottom: 13px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.sermon h3 {
+  color: var(--navy);
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.sermon-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.download-btn,
+.play-btn {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}
+
+.download-btn {
+  background: var(--navy);
+  color: white;
+}
+
+.play-btn {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+/* STATUS */
+
+.status {
+  text-align: center;
+  padding: 30px 15px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+  text-align: center;
+  padding: 30px 15px;
+  color: var(--muted);
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  padding: 20px 12px;
+  margin-top: 30px;
+  font-size: 12px;
+}
+
+footer p {
+  line-height: 1.8;
+}
+
+footer span {
+  color: var(--gold);
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 480px) {
+
+  .welcome-section h1 {
+    font-size: 20px;
+  }
+
+  .player-artwork {
+    height: 125px;
+  }
+
+  .player-artwork i {
+    font-size: 50px;
+  }
+
+  .sermon {
+    padding: 13px;
+  }
+
+  .logo p {
+    font-size: 12px;
+  }
+
+}
+</style>
 </head>
 
 <body>
@@ -119,80 +350,407 @@
   </div> 
 </header>
 
-<main>
-  <div class="search-container">
-    <input type="text" id="searchInput" placeholder="Search sermons by title..." />
-  </div>
-  <div id="sermonList">
-    <div class="status">Loading sermons…</div>
-  </div>
-</main>
+<main>  <!-- WELCOME SECTION -->  <section class="welcome-section"><div class="welcome-icon">
+  <i class="fas fa-headphones"></i>
+</div>
+
+<h1>Grow Through God's Word</h1>
+
+<p>
+  Listen to inspiring sermons, strengthen your faith,
+  and grow spiritually with Kirinda Full Gospel Church.
+</p>
+
+  </section>  <!-- FEATURED AUDIO PLAYER -->  <h2 class="section-title">
+    <i class="fas fa-play-circle"></i> Now Playing
+  </h2>  <section class="featured-player"><div class="player-artwork">
+  <i class="fas fa-music"></i>
+</div>
+
+<div class="player-info">
+
+  <h2 id="currentTitle">Select a Sermon</h2>
+
+  <p id="currentPreacher">
+    KFGC Audio Ministry
+  </p>
+
+  <audio id="mainAudioPlayer" controls preload="none">
+    Your browser does not support audio playback.
+  </audio>
+
+</div>
+
+<div class="player-controls">
+
+  <button id="previousBtn" title="Previous Sermon">
+    <i class="fas fa-backward"></i>
+  </button>
+
+  <button class="play-button" id="mainPlayBtn" title="Play/Pause">
+    <i class="fas fa-play"></i>
+  </button>
+
+  <button id="nextBtn" title="Next Sermon">
+    <i class="fas fa-forward"></i>
+  </button>
+
+</div>
+
+  </section>  <!-- SERMON SEARCH -->  <h2 class="section-title">
+    <i class="fas fa-search"></i> Find Sermons
+  </h2>  <div class="search-container"><input
+  type="text"
+  id="searchInput"
+  placeholder="Search by sermon title or preacher..."
+>
+
+  </div>  <!-- SERMON PLAYLIST -->  <h2 class="section-title">
+    <i class="fas fa-list"></i> Available Sermons
+  </h2>  <div id="sermonList"><div class="status">
+  <i class="fas fa-spinner fa-spin"></i>
+  Loading sermons...
+</div>
+
+  </div></main>
 
 <footer>
   <p>&copy; 2026 KFGC MEDIA APP. All Rights Reserved.</p>
 </footer>
-</footer>
 
 <script>
-  // ✅ Your Apps Script /exec URL
-  const API_URL = "https://script.google.com/macros/s/AKfycbxTCTcgh9x-JWh-3Zy6NjXgW-_52fhJpbk_KevClMdfZG1pZdlMaeobrTpf_orMyL8y/exec";
 
-  const list = document.getElementById("sermonList");
-  const searchInput = document.getElementById("searchInput");
-  let sermonsData = [];
+// =====================================
+// KFGC AUDIO SERMONS SYSTEM
+// =====================================
 
-  // Fetch sermons from Apps Script
-  fetch(API_URL)
-    .then(res => res.json())
-    .then(data => {
-      sermonsData = data;
-      if (!Array.isArray(data) || data.length === 0) {
-        list.innerHTML = "<div class='status'>No sermons available.</div>";
-        return;
-      }
-      renderSermons(sermonsData);
-    })
-    .catch(() => {
-      list.innerHTML = "<div class='status'>Failed to load sermons.</div>";
-    });
+// GOOGLE SHEETS API
+const API_URL = "https://script.google.com/macros/s/AKfycbxTCTcgh9x-JWh-3Zy6NjXgW-_52fhJpbk_KevClMdfZG1pZdlMaeobrTpf_orMyL8y/exec";
 
-  // Render sermons on page
-  function renderSermons(sermons) {
-    list.innerHTML = "";
-    sermons.forEach(sermon => {
-      // Streaming link for audio
-      const audioUrl = `https://docs.google.com/uc?export=open&id=${sermon.fileId}`;
-      // Direct download link
-      const downloadUrl = `https://drive.google.com/uc?export=download&id=${sermon.fileId}`;
+// ELEMENTS
+const list = document.getElementById("sermonList");
+const searchInput = document.getElementById("searchInput");
 
-      const card = document.createElement("div");
-      card.className = "sermon";
+const audioPlayer = document.getElementById("mainAudioPlayer");
 
-      card.innerHTML = `
-        <h3>${sermon.title}</h3>
-        <div class="meta">${sermon.preacher || ""} · ${sermon.date}</div>
-        <audio controls preload="none">
-          <source src="${audioUrl}" type="audio/mpeg">
-          Your browser does not support audio playback.
-        </audio>
-        <a class="download-btn" href="${downloadUrl}" target="_blank">Download</a>
-      `;
+const currentTitle = document.getElementById("currentTitle");
+const currentPreacher = document.getElementById("currentPreacher");
 
-      list.appendChild(card);
-    });
-  }
+const playBtn = document.getElementById("mainPlayBtn");
+const previousBtn = document.getElementById("previousBtn");
+const nextBtn = document.getElementById("nextBtn");
 
-  // Search sermons
-  searchInput.addEventListener("input", function() {
-    const query = this.value.toLowerCase();
-    const filtered = sermonsData.filter(s => s.title.toLowerCase().includes(query));
-    if (filtered.length === 0) {
-      list.innerHTML = "<div class='status'>No matching sermons found.</div>";
-    } else {
-      renderSermons(filtered);
+// DATA
+let sermonsData = [];
+let currentIndex = -1;
+
+
+// =====================================
+// LOAD SERMONS
+// =====================================
+
+async function loadSermons() {
+
+    try {
+
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch sermons");
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data)) {
+            throw new Error("Invalid sermon data");
+        }
+
+        sermonsData = data;
+
+        if (sermonsData.length === 0) {
+
+            list.innerHTML =
+            "<div class='status'>No sermons available yet.</div>";
+
+            return;
+        }
+
+        renderSermons(sermonsData);
+
     }
-  });
+
+    catch(error) {
+
+        console.error(error);
+
+        list.innerHTML =
+        "<div class='status'>Failed to load sermons. Please try again later.</div>";
+
+    }
+
+}
+
+
+// =====================================
+// RENDER SERMONS
+// =====================================
+
+function renderSermons(sermons) {
+
+    list.innerHTML = "";
+
+    if (sermons.length === 0) {
+
+        list.innerHTML =
+        "<div class='status'>No matching sermons found.</div>";
+
+        return;
+    }
+
+    sermons.forEach(sermon => {
+
+        const originalIndex = sermonsData.indexOf(sermon);
+
+        const card = document.createElement("div");
+
+        card.className = "sermon";
+
+        const title = document.createElement("h3");
+        title.textContent = sermon.title || "Untitled Sermon";
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+
+        meta.textContent =
+        (sermon.preacher || "KFGC Audio Ministry") +
+        " · " +
+        (sermon.date || "");
+
+        const actions = document.createElement("div");
+        actions.className = "sermon-actions";
+
+        const playButton = document.createElement("button");
+
+        playButton.className = "play-btn";
+
+        playButton.innerHTML =
+        '<i class="fas fa-play"></i> Play Sermon';
+
+        playButton.addEventListener("click", () => {
+
+            playSermon(originalIndex);
+
+        });
+
+        actions.appendChild(playButton);
+
+        if (sermon.fileId) {
+
+            const downloadButton = document.createElement("a");
+
+            downloadButton.className = "download-btn";
+
+            downloadButton.href =
+            "https://drive.google.com/uc?export=download&id=" +
+            encodeURIComponent(sermon.fileId);
+
+            downloadButton.target = "_blank";
+            downloadButton.rel = "noopener";
+
+            downloadButton.innerHTML =
+            '<i class="fas fa-download"></i> Download';
+
+            actions.appendChild(downloadButton);
+
+        }
+
+        card.appendChild(title);
+        card.appendChild(meta);
+        card.appendChild(actions);
+
+        list.appendChild(card);
+
+    });
+
+}
+
+
+// =====================================
+// PLAY SELECTED SERMON
+// =====================================
+
+function playSermon(index) {
+
+    if (index < 0 || index >= sermonsData.length) return;
+
+    const sermon = sermonsData[index];
+
+    if (!sermon.fileId) {
+
+        alert("Audio file is not available.");
+
+        return;
+    }
+
+    currentIndex = index;
+
+    const audioUrl =
+"https://drive.google.com/uc?export=download&id=" +
+encodeURIComponent(sermon.fileId);
+    currentTitle.textContent =
+    sermon.title || "Untitled Sermon";
+
+    currentPreacher.textContent =
+    (sermon.preacher || "KFGC Audio Ministry") +
+    " · " +
+    (sermon.date || "");
+
+    audioPlayer.pause();
+
+audioPlayer.src = audioUrl;
+
+audioPlayer.load();
+
+audioPlayer.play().catch(error => {
+
+    console.error("KFGC Audio Error:", error);
+
+});
+
+}
+
+
+// =====================================
+// MAIN PLAY / PAUSE BUTTON
+// =====================================
+
+playBtn.addEventListener("click", () => {
+
+    if (currentIndex === -1) {
+
+        if (sermonsData.length > 0) {
+
+            playSermon(0);
+
+        }
+
+        return;
+    }
+
+    if (audioPlayer.paused) {
+
+        audioPlayer.play();
+
+    } else {
+
+        audioPlayer.pause();
+
+    }
+
+});
+
+
+// =====================================
+// UPDATE PLAY BUTTON ICON
+// =====================================
+
+audioPlayer.addEventListener("play", () => {
+
+    playBtn.innerHTML =
+    '<i class="fas fa-pause"></i>';
+
+});
+
+audioPlayer.addEventListener("pause", () => {
+
+    playBtn.innerHTML =
+    '<i class="fas fa-play"></i>';
+
+});
+
+
+// =====================================
+// NEXT SERMON
+// =====================================
+
+nextBtn.addEventListener("click", () => {
+
+    if (currentIndex < 0) return;
+
+    if (currentIndex < sermonsData.length - 1) {
+
+        playSermon(currentIndex + 1);
+
+    }
+
+});
+
+
+// =====================================
+// PREVIOUS SERMON
+// =====================================
+
+previousBtn.addEventListener("click", () => {
+
+    if (currentIndex < 0) return;
+
+    if (currentIndex > 0) {
+
+        playSermon(currentIndex - 1);
+
+    }
+
+});
+
+
+// =====================================
+// AUTOMATICALLY PLAY NEXT SERMON
+// =====================================
+
+audioPlayer.addEventListener("ended", () => {
+
+    if (currentIndex < sermonsData.length - 1) {
+
+        playSermon(currentIndex + 1);
+
+    }
+
+});
+
+
+// =====================================
+// SEARCH SERMONS
+// =====================================
+
+searchInput.addEventListener("input", function() {
+
+    const query = this.value.toLowerCase().trim();
+
+    const filtered = sermonsData.filter(sermon => {
+
+        const title =
+        (sermon.title || "").toLowerCase();
+
+        const preacher =
+        (sermon.preacher || "").toLowerCase();
+
+        return title.includes(query) ||
+               preacher.includes(query);
+
+    });
+
+    renderSermons(filtered);
+
+});
+
+
+// =====================================
+// INITIALIZE
+// =====================================
+
+loadSermons();
+
 </script>
 
 </body>
-</html>
+  </html>
