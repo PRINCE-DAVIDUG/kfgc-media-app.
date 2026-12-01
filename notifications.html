@@ -366,22 +366,108 @@
     );
 
   </script>
-
+<style>
 
   <!-- ================================
        PAGE STYLES
   ================================= -->
 
-  <style>
+        /* =========================================
+   KFGC NOTIFICATIONS PAGE
+   LIGHT & DARK THEME
+========================================= */
 
-    * {
-      box-sizing: border-box;
-    }
+/* =========================================
+   THEME VARIABLES - LIGHT
+========================================= */
+
+:root {
+    color-scheme: light;
+
+    --primary: #08203a;
+    --primary-light: #10385d;
+    --gold: #d9a441;
+
+    --bg: #f4f6fa;
+    --card-bg: #ffffff;
+    --surface: #f0f3f7;
+
+    --text: #1f2937;
+    --text-secondary: #5b6472;
+
+    --border: #e1e6ed;
+
+    --header-bg: #08203a;
+    --footer-bg: #06182c;
+
+    --button-bg: #08203a;
+    --button-text: #ffffff;
+
+    --success: #15803d;
+
+    --shadow:
+        0 10px 30px rgba(0, 0, 0, 0.10);
+
+    --transition: all 0.3s ease;
+}
 
 
-    body {
-      margin: 0;
-      font-family:
+/* =========================================
+   DARK THEME
+   Supports common theme.js selectors
+========================================= */
+
+:root[data-theme="dark"],
+html[data-theme="dark"],
+html.dark-mode,
+body.dark-mode,
+body.dark,
+[data-theme="dark"] {
+
+    color-scheme: dark;
+
+    --primary: #d9a441;
+    --primary-light: #f0c66f;
+    --gold: #e6b95c;
+
+    --bg: #071321;
+    --card-bg: #0d2035;
+    --surface: #142b43;
+
+    --text: #f1f5f9;
+    --text-secondary: #bdc8d6;
+
+    --border: #294158;
+
+    --header-bg: #06182c;
+    --footer-bg: #040e19;
+
+    --button-bg: #d9a441;
+    --button-text: #071321;
+
+    --success: #4ade80;
+
+    --shadow:
+        0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+
+    font-family:
         system-ui,
         -apple-system,
         BlinkMacSystemFont,
@@ -390,323 +476,472 @@
         Arial,
         sans-serif;
 
-      background: #f5f7fa;
-      color: #1f2937;
-      line-height: 1.7;
-    }
+    background: var(--bg);
+    color: var(--text);
+
+    line-height: 1.7;
+
+    transition: var(--transition);
+}
 
 
-    /* ================================
-       HEADER
-    ================================= */
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: var(--header-bg);
+    color: #ffffff;
+
+    padding: 0.8rem 1rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.25);
+
+    transition: var(--transition);
+}
+
+.back-button {
+    color: var(--gold);
+
+    text-decoration: none;
+
+    font-weight: 700;
+    font-size: 0.95rem;
+
+    transition: var(--transition);
+}
+
+.back-button:hover {
+    color: #ffffff;
+}
+
+.logo img {
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 2px solid var(--gold);
+}
+
+
+/* =========================================
+   HERO SLIDER
+========================================= */
+
+.hero {
+    position: relative;
+
+    height: 35vh;
+    min-height: 220px;
+
+    overflow: hidden;
+
+    background: var(--primary);
+}
+
+.hero-inner {
+    width: 100%;
+    height: 100%;
+}
+
+.slides {
+    width: 100%;
+    height: 100%;
+
+    position: relative;
+}
+
+.slide {
+    width: 100%;
+    height: 100%;
+
+    position: relative;
+}
+
+.hero img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    display: block;
+}
+
+.slide::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.75),
+            transparent 75%
+        );
+
+    pointer-events: none;
+}
+
+.slide h2 {
+    position: absolute;
+
+    bottom: 15px;
+    left: 20px;
+    right: 20px;
+
+    z-index: 2;
+
+    color: #ffffff;
+
+    font-size: 1.5rem;
+    font-weight: 800;
+
+    text-align: center;
+
+    text-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+
+/* =========================================
+   NOTIFICATION SECTION
+========================================= */
+
+.notifications-section {
+    max-width: 900px;
+
+    margin: -3rem auto 0;
+
+    padding: 0 1rem 3rem;
+
+    position: relative;
+    z-index: 5;
+}
+
+
+/* =========================================
+   NOTIFICATION CARD
+========================================= */
+
+.notification-card {
+    background: var(--card-bg);
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+
+    border-radius: 20px;
+
+    padding: 2.5rem 1.5rem;
+
+    text-align: center;
+
+    box-shadow: var(--shadow);
+
+    transition: var(--transition);
+}
+
+.notification-icon {
+    font-size: 3rem;
+
+    margin-bottom: 0.5rem;
+}
+
+.notification-card h1 {
+    margin: 0 0 1rem;
+
+    color: var(--primary);
+
+    font-size: 2.2rem;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+}
+
+.notification-intro {
+    max-width: 650px;
+
+    margin: 0 auto 1.8rem;
+
+    color: var(--text-secondary);
+
+    font-size: 1.05rem;
+}
+
+
+/* =========================================
+   ENABLE NOTIFICATION BUTTON
+========================================= */
+
+.notification-button {
+    display: inline-block;
+
+    border: 2px solid var(--gold);
+
+    border-radius: 12px;
+
+    background: var(--button-bg);
+
+    color: var(--button-text);
+
+    padding: 1rem 1.5rem;
+
+    font-size: 1rem;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+
+    box-shadow:
+        0 5px 15px rgba(8, 32, 58, 0.2);
+}
+
+.notification-button:hover {
+    transform: translateY(-3px);
+
+    filter: brightness(1.1);
+}
+
+.notification-button:active {
+    transform: scale(0.98);
+}
+
+.notification-button:disabled {
+    cursor: wait;
+
+    opacity: 0.7;
+
+    transform: none;
+}
+
+.notification-button.enabled {
+    background: #166534;
+
+    color: #ffffff;
+
+    border-color: #22c55e;
+
+    cursor: default;
+}
+
+
+/* =========================================
+   NOTIFICATION STATUS
+========================================= */
+
+.notification-status {
+    min-height: 28px;
+
+    margin: 1rem auto 0;
+
+    color: var(--success);
+
+    font-weight: 700;
+
+    font-size: 0.95rem;
+}
+
+
+/* =========================================
+   INFORMATION SECTION
+========================================= */
+
+.notification-info {
+    max-width: 650px;
+
+    margin: 2rem auto 0;
+
+    padding-top: 1.5rem;
+
+    border-top: 1px solid var(--border);
+}
+
+.info-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 1rem;
+
+    text-align: left;
+
+    padding: 0.9rem 0.7rem;
+
+    margin-bottom: 0.4rem;
+
+    border-radius: 10px;
+
+    transition: var(--transition);
+}
+
+.info-item:hover {
+    background: var(--surface);
+}
+
+.info-item span {
+    font-size: 1.5rem;
+
+    width: 40px;
+
+    flex-shrink: 0;
+
+    text-align: center;
+}
+
+.info-item p {
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 0.95rem;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    background: var(--footer-bg);
+
+    color: #ffffff;
+
+    padding: 2rem 1rem;
+
+    text-align: center;
+
+    transition: var(--transition);
+}
+
+.footer a {
+    color: var(--gold);
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+.footer a:hover {
+    color: #ffffff;
+
+    text-decoration: underline;
+}
+
+.footer p {
+    font-size: 0.9rem;
+
+    margin: 0.6rem 0;
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--gold);
+
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
 
     .header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-
-      background: #08203a;
-      color: #ffffff;
-
-      padding: 0.8rem 1rem;
-
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-
-      box-shadow:
-        0 4px 15px
-        rgba(0, 0, 0, 0.25);
+        padding: 0.7rem 0.9rem;
     }
-
-
-    .back-button {
-      color: #d9a441;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-
-    .back-button:hover {
-      text-decoration: underline;
-    }
-
-
-    .logo img {
-      width: 42px;
-      height: 42px;
-
-      border-radius: 50%;
-      object-fit: cover;
-    }
-
-
-    /* ================================
-       HERO
-    ================================= */
 
     .hero {
-      position: relative;
-      height: 35vh;
-      min-height: 220px;
-      overflow: hidden;
+        height: 30vh;
+
+        min-height: 200px;
     }
 
-
-    .hero img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .slide h2 {
+        font-size: 1.2rem;
     }
-
-
-    /* ================================
-       NOTIFICATION SECTION
-    ================================= */
 
     .notifications-section {
-      max-width: 900px;
-      margin: -3rem auto 0;
-      padding: 0 1rem 3rem;
+        padding: 0 0.8rem 2rem;
 
-      position: relative;
-      z-index: 5;
+        margin-top: -2.5rem;
     }
-
 
     .notification-card {
-      background: #ffffff;
+        padding: 2rem 1.1rem;
 
-      border-radius: 18px;
-
-      padding: 2.5rem 1.5rem;
-
-      text-align: center;
-
-      box-shadow:
-        0 10px 30px
-        rgba(0, 0, 0, 0.12);
+        border-radius: 16px;
     }
-
-
-    .notification-icon {
-      font-size: 3rem;
-      margin-bottom: 0.5rem;
-    }
-
 
     .notification-card h1 {
-      margin: 0 0 1rem;
-
-      color: #08203a;
-
-      font-size: 2.2rem;
-
-      text-transform: uppercase;
+        font-size: 1.8rem;
     }
-
 
     .notification-intro {
-      max-width: 650px;
-
-      margin: 0 auto 1.8rem;
-
-      color: #374151;
-
-      font-size: 1.05rem;
+        font-size: 0.98rem;
     }
-
-
-    /* ================================
-       BUTTON
-    ================================= */
 
     .notification-button {
-      display: inline-block;
-
-      border: none;
-      border-radius: 12px;
-
-      background: #08203a;
-      color: #ffffff;
-
-      padding: 1rem 1.5rem;
-
-      font-size: 1rem;
-      font-weight: 700;
-
-      cursor: pointer;
-
-      transition:
-        transform 0.2s ease,
-        background 0.2s ease,
-        opacity 0.2s ease;
-
-      box-shadow:
-        0 5px 15px
-        rgba(8, 32, 58, 0.25);
-    }
-
-
-    .notification-button:hover {
-      transform: translateY(-2px);
-      background: #0d3157;
-    }
-
-
-    .notification-button:active {
-      transform: translateY(0);
-    }
-
-
-    .notification-button:disabled {
-      cursor: wait;
-      opacity: 0.75;
-      transform: none;
-    }
-
-
-    .notification-button.enabled {
-      background: #527080;
-      cursor: default;
-    }
-
-
-    /* ================================
-       STATUS
-    ================================= */
-
-    .notification-status {
-      min-height: 28px;
-
-      margin: 1rem auto 0;
-
-      color: #166534;
-
-      font-weight: 600;
-    }
-
-
-    /* ================================
-       INFORMATION
-    ================================= */
-
-    .notification-info {
-      max-width: 650px;
-
-      margin: 2rem auto 0;
-
-      padding-top: 1.5rem;
-
-      border-top:
-        1px solid #e5e7eb;
-    }
-
-
-    .info-item {
-      display: flex;
-
-      align-items: center;
-
-      gap: 1rem;
-
-      text-align: left;
-
-      padding: 0.7rem 0;
-    }
-
-
-    .info-item span {
-      font-size: 1.4rem;
-
-      width: 35px;
-
-      flex-shrink: 0;
-
-      text-align: center;
-    }
-
-
-    .info-item p {
-      margin: 0;
-
-      color: #374151;
-    }
-
-
-    /* ================================
-       FOOTER
-    ================================= */
-
-    .footer {
-      background: #06182c;
-
-      color: #ffffff;
-
-      padding: 2rem 1rem;
-
-      text-align: center;
-    }
-
-
-    .footer a {
-      color: #d9a441;
-
-      text-decoration: none;
-
-      font-weight: 500;
-    }
-
-
-    .footer a:hover {
-      text-decoration: underline;
-    }
-
-
-    .footer p {
-      font-size: 0.9rem;
-
-      margin: 0.6rem 0;
-    }
-
-
-    /* ================================
-       MOBILE
-    ================================= */
-
-    @media (max-width: 600px) {
-
-      .notification-card {
-        padding: 2rem 1.1rem;
-      }
-
-
-      .notification-card h1 {
-        font-size: 1.8rem;
-      }
-
-
-      .notification-intro {
-        font-size: 0.98rem;
-      }
-
-
-      .notification-button {
         width: 100%;
 
         max-width: 360px;
-      }
 
-
-      .info-item {
-        align-items: flex-start;
-      }
-
+        padding: 1rem;
     }
 
-  </style>
+    .info-item {
+        align-items: flex-start;
+    }
+
+    .footer {
+        padding: 1.5rem 0.8rem;
+    }
+
+    .footer p {
+        line-height: 2;
+    }
+}
 
 
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+</style>
   <!-- Main app script -->
 
   <script
