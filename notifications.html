@@ -1184,7 +1184,64 @@ a:focus-visible {
     }
 
     }
-  
+
+    /* =================================
+   KFGC HEADER & FOOTER
+   PERMANENT NAVY THEME
+================================= */
+
+header,
+.main-header,
+.navbar,
+nav {
+    background-color: #08203A !important;
+    color: #FFFFFF !important;
+}
+
+/* Header text and links */
+header a,
+.main-header a,
+.navbar a,
+nav a {
+    color: #FFFFFF !important;
+}
+
+/* Header icons */
+header i,
+.main-header i,
+.navbar i {
+    color: #D9A441 !important;
+}
+
+/* Footer */
+footer,
+.main-footer {
+    background-color: #08203A !important;
+    color: #FFFFFF !important;
+}
+
+/* Footer links */
+footer a,
+.main-footer a {
+    color: #FFFFFF !important;
+}
+
+/* Footer icons */
+footer i,
+.main-footer i {
+    color: #D9A441 !important;
+}
+
+/* Keep header and footer navy in light mode */
+[data-theme="light"] header,
+[data-theme="light"] .main-header,
+[data-theme="light"] .navbar,
+[data-theme="light"] nav,
+[data-theme="light"] footer,
+[data-theme="light"] .main-footer {
+    background-color: #08203A !important;
+    color: #FFFFFF !important;
+  }
   </style>    <!-- Main app script -->    <script  
     src="script.js"  
     defer  
