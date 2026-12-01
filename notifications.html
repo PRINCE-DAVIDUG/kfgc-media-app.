@@ -1,418 +1,662 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
-  <title>Notifications - KFGC Media App</title>
-
-  <link rel="stylesheet" href="styles.css">
-
-  <link
-    rel="icon"
-    href="favicon.ico"
-    type="image/x-icon"
-  >
-
-  <script src="theme.js" defer></script>
-</head>
-
-<body>
-
-  <!-- ================================
-       HEADER
-  ================================= -->
-
-  <header class="header">
-
-    <a
-      href="javascript:history.back()"
-      class="back-button"
-    >
-      ← Back
-    </a>
-
-    <div class="logo">
-      <img
-        src="kfgc.jpg"
-        alt="Kirinda Full Gospel Church Logo"
-      >
-    </div>
-
-  </header>
-
-
-  <!-- ================================
-       HERO
-  ================================= -->
-
-  <section class="hero">
-
-    <div class="hero-inner">
-
-      <div
-        class="slides"
-        role="region"
-        aria-live="polite"
-      >
-
-        <article class="slide">
-          <img
-            src="grow.jpg"
-            alt="Grow in faith and community"
-            loading="lazy"
-          >
-          <h2>Grow in Faith & Community</h2>
-        </article>
-
-        <article class="slide">
-          <img
-            src="worship.jpg"
-            alt="Worship together"
-            loading="lazy"
-          >
-          <h2>Worship Together</h2>
-        </article>
-
-        <article class="slide">
-          <img
-            src="bible.jpg"
-            alt="Bible study and prayer"
-            loading="lazy"
-          >
-          <h2>Bible Study & Prayer</h2>
-        </article>
-
-        <article class="slide">
-          <img
-            src="youths-ministry.jpg"
-            alt="Youth ministry"
-            loading="lazy"
-          >
-          <h2>Youth Ministry</h2>
-        </article>
-
-        <article class="slide">
-          <img
-            src="children.jpg"
-            alt="Children's ministry"
-            loading="lazy"
-          >
-          <h2>Children's Ministry</h2>
-        </article>
-
-        <article class="slide">
-          <img
-            src="praise.jpg"
-            alt="Praise and worship"
-            loading="lazy"
-          >
-          <h2>Praise & Worship</h2>
-        </article>
-
-        <article class="slide">
-          <img
-            src="women.jpg"
-            alt="Women's ministry"
-            loading="lazy"
-          >
-          <h2>Women's Ministry</h2>
-        </article>
-
-        <article class="slide">
-          <img
-            src="evangelism.jpg"
-            alt="Evangelism ministry"
-            loading="lazy"
-          >
-          <h2>Evangelism</h2>
-        </article>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- ================================
-       NOTIFICATIONS
-  ================================= -->
-
-  <section class="notifications-section">
-
-    <div class="notification-card">
-
-      <div class="notification-icon">
-        🔔
-      </div>
-
-      <h1>Notifications</h1>
-
-      <p class="notification-intro">
-        Stay connected with Kirinda Full Gospel Church.
-        Receive important announcements, sermons, events,
-        live service updates and other church news.
-      </p>
-
-
-      <!-- Enable button -->
-
-      <button
-        id="enableNotifications"
-        class="notification-button"
-        type="button"
-      >
-        🔔 Enable KFGC Notifications
-      </button>
-
-
-      <!-- User-facing status -->
-
-      <p
-        id="notificationStatus"
-        class="notification-status"
-        aria-live="polite"
-      ></p>
-
-
-      <!-- Information -->
-
-      <div class="notification-info">
-
-        <div class="info-item">
-          <span>📢</span>
-          <p>
-            Receive important church announcements.
-          </p>
-        </div>
-
-        <div class="info-item">
-          <span>🎙️</span>
-          <p>
-            Get notified when new sermons are available.
-          </p>
-        </div>
-
-        <div class="info-item">
-          <span>📅</span>
-          <p>
-            Stay updated about church events and activities.
-          </p>
-        </div>
-
-        <div class="info-item">
-          <span>⛪</span>
-          <p>
-            Receive live service and ministry updates.
-          </p>
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- ================================
-       FOOTER
-  ================================= -->
-
-  <footer class="footer">
-
-    <p>
-      Follow us on
-      <a
-        href="https://whatsapp.com/channel/0029VaoQRhnHwXb9FX0Ub503"
-        target="_blank"
-        rel="noopener"
-      >
-        WhatsApp
-      </a>
-      |
-      <a
-        href="https://www.youtube.com/@KIRINDAFULLGOSPELCHURCHNYENDO"
-        target="_blank"
-        rel="noopener"
-      >
-        YouTube
-      </a>
-      |
-      <a
-        href="https://www.facebook.com/profile.php?id=61579066273777"
-        target="_blank"
-        rel="noopener"
-      >
-        Facebook
-      </a>
-      |
-      <a
-        href="https://t.me/+wJRnn7SQvehhZTFk"
-        target="_blank"
-        rel="noopener"
-      >
-        Telegram
-      </a>
-      |
-      <a
-        href="https://www.tiktok.com/@kirindafullgospel"
-        target="_blank"
-        rel="noopener"
-      >
-        TikTok
-      </a>
-    </p>
-
-    <p>
-      &copy; 2026 KFGC MEDIA APP. All Rights Reserved.
-    </p>
-
-  </footer>
-
-
-  <!-- ================================
-       NOTIFICATION FUNCTIONALITY
-  ================================= -->
-
-  <script type="module">
-
-    import {
-      enableNotifications
-    } from "./notification.js";
-
-
-    const button =
-      document.getElementById(
-        "enableNotifications"
-      );
-
-
-    const status =
-      document.getElementById(
-        "notificationStatus"
-      );
-
-
-    button.addEventListener(
-      "click",
-      async () => {
-
-        button.disabled = true;
-
-        button.textContent =
-          "Please wait...";
-
-
-        status.textContent =
-          "Setting up notifications...";
-
-
-        try {
-
-          const token =
-            await enableNotifications();
-
-
-          if (token) {
-
-            button.textContent =
-              "✓ Notifications Enabled";
-
-            button.classList.add(
-              "enabled"
-            );
-
-            status.textContent =
-              "Notifications are enabled. You will receive KFGC updates.";
-
-          } else {
-
-            button.disabled = false;
-
-            button.textContent =
-              "🔔 Enable KFGC Notifications";
-
-            status.textContent =
-              "Notifications could not be enabled. Please try again.";
-
-          }
-
-
-        } catch (error) {
-
-          console.error(
-            "KFGC notification setup:",
-            error
-          );
-
-
-          button.disabled = false;
-
-          button.textContent =
-            "🔔 Enable KFGC Notifications";
-
-
-          status.textContent =
-            "Notifications could not be enabled. Please try again.";
-
-        }
-
-      }
-    );
-
-  </script>
-<style>
-
-  <!-- ================================
-       PAGE STYLES
-  ================================= -->
-
-        /* =========================================
-   KFGC NOTIFICATIONS PAGE
-   LIGHT & DARK THEME
-========================================= */
-
-/* =========================================
-   THEME VARIABLES - LIGHT
-========================================= */
-
-:root {
-    color-scheme: light;
-
-    --primary: #08203a;
-    --primary-light: #10385d;
-    --gold: #d9a441;
-
-    --bg: #f4f6fa;
-    --card-bg: #ffffff;
-    --surface: #f0f3f7;
-
-    --text: #1f2937;
-    --text-secondary: #5b6472;
-
-    --border: #e1e6ed;
-
-    --header-bg: #06182c;
-    --footer-bg: #06182c;
-
-    --button-bg: #06182c;
-    --button-text: #ffffff;
-
-    --success: #15803d;
-
-    --shadow:
-        0 10px 30px rgba(0, 0, 0, 0.10);
-
-    --transition: all 0.3s ease;
-}
-
-
-/* =========================================
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+  <meta charset="UTF-8">  <meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+
+> 
+
+  <title>Notifications - KFGC Media App</title>    <link rel="stylesheet" href="styles.css">    <link  
+    rel="icon"  
+    href="favicon.ico"  
+    type="image/x-icon"  
+  >    <script src="theme.js" defer></script>  </head>  <body>    <!-- ================================  
+       HEADER  
+  ================================= -->    <header class="header">  <a  
+  href="javascript:history.back()"  
+  class="back-button"  
+>  
+  ← Back  
+</a>  
+
+<div class="logo">  
+  <img  
+    src="kfgc.jpg"  
+    alt="Kirinda Full Gospel Church Logo"  
+  >  
+</div>
+
+  </header>    <!-- ================================  
+       HERO  
+  ================================= -->    <section class="hero">  <div class="hero-inner">  
+
+  <div  
+    class="slides"  
+    role="region"  
+    aria-live="polite"  
+  >  
+
+    <article class="slide">  
+      <img  
+        src="grow.jpg"  
+        alt="Grow in faith and community"  
+        loading="lazy"  
+      >  
+      <h2>Grow in Faith & Community</h2>  
+    </article>  
+
+    <article class="slide">  
+      <img  
+        src="worship.jpg"  
+        alt="Worship together"  
+        loading="lazy"  
+      >  
+      <h2>Worship Together</h2>  
+    </article>  
+
+    <article class="slide">  
+      <img  
+        src="bible.jpg"  
+        alt="Bible study and prayer"  
+        loading="lazy"  
+      >  
+      <h2>Bible Study & Prayer</h2>  
+    </article>  
+
+    <article class="slide">  
+      <img  
+        src="youths-ministry.jpg"  
+        alt="Youth ministry"  
+        loading="lazy"  
+      >  
+      <h2>Youth Ministry</h2>  
+    </article>  
+
+    <article class="slide">  
+      <img  
+        src="children.jpg"  
+        alt="Children's ministry"  
+        loading="lazy"  
+      >  
+      <h2>Children's Ministry</h2>  
+    </article>  
+
+    <article class="slide">  
+      <img  
+        src="praise.jpg"  
+        alt="Praise and worship"  
+        loading="lazy"  
+      >  
+      <h2>Praise & Worship</h2>  
+    </article>  
+
+    <article class="slide">  
+      <img  
+        src="women.jpg"  
+        alt="Women's ministry"  
+        loading="lazy"  
+      >  
+      <h2>Women's Ministry</h2>  
+    </article>  
+
+    <article class="slide">  
+      <img  
+        src="evangelism.jpg"  
+        alt="Evangelism ministry"  
+        loading="lazy"  
+      >  
+      <h2>Evangelism</h2>  
+    </article>  
+
+  </div>  
+
+</div>
+
+  </section>    <!-- ================================  
+       NOTIFICATIONS  
+  ================================= -->    <section class="notifications-section">  <div class="notification-card">  
+
+  <div class="notification-icon">  
+    🔔  
+  </div>  
+
+  <h1>Notifications</h1>  
+
+  <p class="notification-intro">  
+    Stay connected with Kirinda Full Gospel Church.  
+    Receive important announcements, sermons, events,  
+    live service updates and other church news.  
+  </p>  
+
+
+  <!-- Enable button -->  
+
+  <button  
+    id="enableNotifications"  
+    class="notification-button"  
+    type="button"  
+  >  
+    🔔 Enable KFGC Notifications  
+  </button>  
+
+
+  <!-- User-facing status -->  
+
+  <p  
+    id="notificationStatus"  
+    class="notification-status"  
+    aria-live="polite"  
+  ></p>  
+
+
+  <!-- Information -->  
+
+  <div class="notification-info">  
+
+    <div class="info-item">  
+      <span>📢</span>  
+      <p>  
+        Receive important church announcements.  
+      </p>  
+    </div>  
+
+    <div class="info-item">  
+      <span>🎙️</span>  
+      <p>  
+        Get notified when new sermons are available.  
+      </p>  
+    </div>  
+
+    <div class="info-item">  
+      <span>📅</span>  
+      <p>  
+        Stay updated about church events and activities.  
+      </p>  
+    </div>  
+
+    <div class="info-item">  
+      <span>⛪</span>  
+      <p>  
+        Receive live service and ministry updates.  
+      </p>  
+    </div>  
+
+  </div>  
+
+</div>
+
+  </section>    <!-- ================================  
+       FOOTER  
+  ================================= -->    <footer class="footer">  <p>  
+  Follow us on  
+  <a  
+    href="https://whatsapp.com/channel/0029VaoQRhnHwXb9FX0Ub503"  
+    target="_blank"  
+    rel="noopener"  
+  >  
+    WhatsApp  
+  </a>  
+  |  
+  <a  
+    href="https://www.youtube.com/@KIRINDAFULLGOSPELCHURCHNYENDO"  
+    target="_blank"  
+    rel="noopener"  
+  >  
+    YouTube  
+  </a>  
+  |  
+  <a  
+    href="https://www.facebook.com/profile.php?id=61579066273777"  
+    target="_blank"  
+    rel="noopener"  
+  >  
+    Facebook  
+  </a>  
+  |  
+  <a  
+    href="https://t.me/+wJRnn7SQvehhZTFk"  
+    target="_blank"  
+    rel="noopener"  
+  >  
+    Telegram  
+  </a>  
+  |  
+  <a  
+    href="https://www.tiktok.com/@kirindafullgospel"  
+    target="_blank"  
+    rel="noopener"  
+  >  
+    TikTok  
+  </a>  
+</p>  
+
+<p>  
+  &copy; 2026 KFGC MEDIA APP. All Rights Reserved.  
+</p>
+
+  </footer>    <!-- ================================  
+       NOTIFICATION FUNCTIONALITY  
+  ================================= -->    <script type="module">  
+  
+    import {  
+      enableNotifications  
+    } from "./notification.js";  
+  
+  
+    const button =  
+      document.getElementById(  
+        "enableNotifications"  
+      );  
+  
+  
+    const status =  
+      document.getElementById(  
+        "notificationStatus"  
+      );  
+  
+  
+    button.addEventListener(  
+      "click",  
+      async () => {  
+  
+        button.disabled = true;  
+  
+        button.textContent =  
+          "Please wait...";  
+  
+  
+        status.textContent =  
+          "Setting up notifications...";  
+  
+  
+        try {  
+  
+          const token =  
+            await enableNotifications();  
+  
+  
+          if (token) {  
+  
+            button.textContent =  
+              "✓ Notifications Enabled";  
+  
+            button.classList.add(  
+              "enabled"  
+            );  
+  
+            status.textContent =  
+              "Notifications are enabled. You will receive KFGC updates.";  
+  
+          } else {  
+  
+            button.disabled = false;  
+  
+            button.textContent =  
+              "🔔 Enable KFGC Notifications";  
+  
+            status.textContent =  
+              "Notifications could not be enabled. Please try again.";  
+  
+          }  
+  
+  
+        } catch (error) {  
+  
+          console.error(  
+            "KFGC notification setup:",  
+            error  
+          );  
+  
+  
+          button.disabled = false;  
+  
+          button.textContent =  
+            "🔔 Enable KFGC Notifications";  
+  
+  
+          status.textContent =  
+            "Notifications could not be enabled. Please try again.";  
+  
+        }  
+  
+      }  
+    );  
+  
+  </script>    <!-- ================================  
+       PAGE STYLES  
+  ================================= -->    <style>  
+  
+    * {  
+      box-sizing: border-box;  
+    }  
+  
+  
+    body {  
+      margin: 0;  
+      font-family:  
+        system-ui,  
+        -apple-system,  
+        BlinkMacSystemFont,  
+        "Segoe UI",  
+        Roboto,  
+        Arial,  
+        sans-serif;  
+  
+      background: #f5f7fa;  
+      color: #1f2937;  
+      line-height: 1.7;  
+    }  
+  
+  
+    /* ================================  
+       HEADER  
+    ================================= */  
+  
+    .header {  
+      position: sticky;  
+      top: 0;  
+      z-index: 1000;  
+  
+      background: #08203a;  
+      color: #ffffff;  
+  
+      padding: 0.8rem 1rem;  
+  
+      display: flex;  
+      align-items: center;  
+      justify-content: space-between;  
+  
+      box-shadow:  
+        0 4px 15px  
+        rgba(0, 0, 0, 0.25);  
+    }  
+  
+  
+    .back-button {  
+      color: #d9a441;  
+      text-decoration: none;  
+      font-weight: 600;  
+    }  
+  
+  
+    .back-button:hover {  
+      text-decoration: underline;  
+    }  
+  
+  
+    .logo img {  
+      width: 42px;  
+      height: 42px;  
+  
+      border-radius: 50%;  
+      object-fit: cover;  
+    }  
+  
+  
+    /* ================================  
+       HERO  
+    ================================= */  
+  
+    .hero {  
+      position: relative;  
+      height: 35vh;  
+      min-height: 220px;  
+      overflow: hidden;  
+    }  
+  
+  
+    .hero img {  
+      width: 100%;  
+      height: 100%;  
+      object-fit: cover;  
+    }  
+  
+  
+    /* ================================  
+       NOTIFICATION SECTION  
+    ================================= */  
+  
+    .notifications-section {  
+      max-width: 900px;  
+      margin: -3rem auto 0;  
+      padding: 0 1rem 3rem;  
+  
+      position: relative;  
+      z-index: 5;  
+    }  
+  
+  
+    .notification-card {  
+      background: #ffffff;  
+  
+      border-radius: 18px;  
+  
+      padding: 2.5rem 1.5rem;  
+  
+      text-align: center;  
+  
+      box-shadow:  
+        0 10px 30px  
+        rgba(0, 0, 0, 0.12);  
+    }  
+  
+  
+    .notification-icon {  
+      font-size: 3rem;  
+      margin-bottom: 0.5rem;  
+    }  
+  
+  
+    .notification-card h1 {  
+      margin: 0 0 1rem;  
+  
+      color: #08203a;  
+  
+      font-size: 2.2rem;  
+  
+      text-transform: uppercase;  
+    }  
+  
+  
+    .notification-intro {  
+      max-width: 650px;  
+  
+      margin: 0 auto 1.8rem;  
+  
+      color: #374151;  
+  
+      font-size: 1.05rem;  
+    }  
+  
+  
+    /* ================================  
+       BUTTON  
+    ================================= */  
+  
+    .notification-button {  
+      display: inline-block;  
+  
+      border: none;  
+      border-radius: 12px;  
+  
+      background: #08203a;  
+      color: #ffffff;  
+  
+      padding: 1rem 1.5rem;  
+  
+      font-size: 1rem;  
+      font-weight: 700;  
+  
+      cursor: pointer;  
+  
+      transition:  
+        transform 0.2s ease,  
+        background 0.2s ease,  
+        opacity 0.2s ease;  
+  
+      box-shadow:  
+        0 5px 15px  
+        rgba(8, 32, 58, 0.25);  
+    }  
+  
+  
+    .notification-button:hover {  
+      transform: translateY(-2px);  
+      background: #0d3157;  
+    }  
+  
+  
+    .notification-button:active {  
+      transform: translateY(0);  
+    }  
+  
+  
+    .notification-button:disabled {  
+      cursor: wait;  
+      opacity: 0.75;  
+      transform: none;  
+    }  
+  
+  
+    .notification-button.enabled {  
+      background: #527080;  
+      cursor: default;  
+    }  
+  
+  
+    /* ================================  
+       STATUS  
+    ================================= */  
+  
+    .notification-status {  
+      min-height: 28px;  
+  
+      margin: 1rem auto 0;  
+  
+      color: #166534;  
+  
+      font-weight: 600;  
+    }  
+  
+  
+    /* ================================  
+       INFORMATION  
+    ================================= */  
+  
+    .notification-info {  
+      max-width: 650px;  
+  
+      margin: 2rem auto 0;  
+  
+      padding-top: 1.5rem;  
+  
+      border-top:  
+        1px solid #e5e7eb;  
+    }  
+  
+  
+    .info-item {  
+      display: flex;  
+  
+      align-items: center;  
+  
+      gap: 1rem;  
+  
+      text-align: left;  
+  
+      padding: 0.7rem 0;  
+    }  
+  
+  
+    .info-item span {  
+      font-size: 1.4rem;  
+  
+      width: 35px;  
+  
+      flex-shrink: 0;  
+  
+      text-align: center;  
+    }  
+  
+  
+    .info-item p {  
+      margin: 0;  
+  
+      color: #374151;  
+    }  
+  
+  
+    /* ================================  
+       FOOTER  
+    ================================= */  
+  
+    .footer {  
+      background: #06182c;  
+  
+      color: #ffffff;  
+  
+      padding: 2rem 1rem;  
+  
+      text-align: center;  
+    }  
+  
+  
+    .footer a {  
+      color: #d9a441;  
+  
+      text-decoration: none;  
+  
+      font-weight: 500;  
+    }  
+  
+  
+    .footer a:hover {  
+      text-decoration: underline;  
+    }  
+  
+  
+    .footer p {  
+      font-size: 0.9rem;  
+  
+      margin: 0.6rem 0;  
+    }  
+  
+  
+    /* ================================  
+       MOBILE  
+    ================================= */  
+  
+    @media (max-width: 600px) {  
+  
+      .notification-card {  
+        padding: 2rem 1.1rem;  
+      }  
+  
+  
+      .notification-card h1 {  
+        font-size: 1.8rem;  
+      }  
+  
+  
+      .notification-intro {  
+        font-size: 0.98rem;  
+      }  
+  
+  
+      .notification-button {  
+        width: 100%;  
+  
+        max-width: 360px;  
+      }  
+  
+  
+      .info-item {  
+        align-items: flex-start;  
+      }  
+  
+    }  
+
+    /* =========================================
    DARK THEME
    Supports common theme.js selectors
 ========================================= */
@@ -440,7 +684,7 @@ body.dark,
     --border: #294158;
 
     --header-bg: #06182c;
-    --footer-bg:#06182c;
+    --footer-bg: #040e19;
 
     --button-bg: #d9a441;
     --button-text: #071321;
@@ -939,15 +1183,10 @@ a:focus-visible {
         transition-duration: 0.01ms !important;
     }
 
-}
-
-</style>
-  <!-- Main app script -->
-
-  <script
-    src="script.js"
-    defer
-  ></script>
-
-</body>
-        </html>
+    }
+  
+  </style>    <!-- Main app script -->    <script  
+    src="script.js"  
+    defer  
+  ></script>  </body>  
+                      </html>
